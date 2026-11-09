@@ -90,8 +90,8 @@ git push -u origin feat/attack-prompts
 Then on GitHub:
 
 1. Open a pull request (PR) into `main`. Say what changed and how you checked it.
-2. At least one teammate reviews it.
-3. Merge with **Squash and merge**, so each PR becomes one commit on `main`.
+2. Review your own changes in the **Files changed** tab. If you want a second opinion, ask a teammate to look; this is optional.
+3. Merge it yourself with **Squash and merge**, so each PR becomes one commit on `main`.
 4. Delete the branch on GitHub.
 
 Back on Delta:
@@ -178,6 +178,7 @@ git diff --staged
 
 ## 10. Before merging a PR
 
+- [ ] You have read your whole diff in the **Files changed** tab.
 - [ ] Tests pass on Delta.
 - [ ] No keys or secrets in the diff.
 - [ ] Notebooks are committed without outputs.
