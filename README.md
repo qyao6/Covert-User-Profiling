@@ -5,7 +5,7 @@ We study **covert profiling**: an assistant that, over a multi-turn open-domain 
 ## Repository layout
 
 ```
-CS546-adaptive-user-profiling/
+CS546-Adaptive-User-Profiling/
 ├── README.md               # this file
 ├── CONTRIBUTING.md         # git workflow for the team
 ├── .gitignore

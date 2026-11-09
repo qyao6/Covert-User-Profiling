@@ -10,7 +10,7 @@ On Delta (SSH, or a shell from Open OnDemand):
 ssh <netid>@login.delta.ncsa.illinois.edu
 cd ~
 git clone <repo-url>
-cd CS546-adaptive-user-profiling
+cd CS546-Adaptive-User-Profiling
 git config user.name "Your Name"
 git config user.email "your-netid@illinois.edu"
 ```
