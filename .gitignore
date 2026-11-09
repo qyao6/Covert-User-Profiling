@@ -1,0 +1,15 @@
+# OS
+.DS_Store
+
+# Python
+__pycache__/
+
+# Jupyter
+.ipynb_checkpoints/
+notebooks/scratch/
+
+# Secrets
+.env
+
+# Raw experiment outputs (they belong on /work/hdd on Delta; see CONTRIBUTING "Sharing experiment results")
+outputs/
