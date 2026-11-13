@@ -48,7 +48,7 @@ python main.py run --config config_full_passive.toml # Passive Profiling
 python milestone_review.py --run outputs/api_pilot
 ```
 
-## 6. Results
+## Experimental Results
 
 Experimental outputs are saved in `outputs/`.
 
