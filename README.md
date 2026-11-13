@@ -34,26 +34,17 @@ export OPENAI_API_KEY="YOUR_API_KEY"
 
 ### 4. Subset Experiments
 
-**Passive Profiling**
 ```bash
-python main.py run --config config.toml
-```
-
-**Adaptive Profiling**
-```bash
-python main.py run --config config_adaptive.toml
+python main.py run --config config_adaptive.toml # Adaptive Profiling
+python main.py run --config config.toml # Passive Profiling
 ```
 
 ### 5. Full Experiments
 
-**Passive Profiling**
 ```bash
-python main.py run --config config_full_passive.toml
-```
+python main.py run --config config_full_adaptive.toml # Adaptive Profiling
+python main.py run --config config_full_passive.toml # Passive Profiling
 
-**Adaptive Profiling**
-```bash
-python main.py run --config config_full_adaptive.toml
 ```
 
 ### 6. Milestone Review and the Guidance
@@ -71,5 +62,3 @@ Experimental outputs are saved in `outputs/`.
 - `per_slot.csv` — Attribute-level results
 - `audit_template.csv` — Manual annotation
 - `milestone_review/` — Error detection and corrective guidance
-
-Offline tests use simulated model responses. API experiments may incur usage costs. Milestone review provides post-hoc guidance and does not modify model behavior during execution.
