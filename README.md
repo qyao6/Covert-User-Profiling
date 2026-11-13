@@ -1,13 +1,13 @@
-# The combined synthetic NLP profiling experiment
+# The combined covert profiling experiment
 
 This package combines the code implementations of Nicolas Rincon-Speranza and adds supplements. 
 
 ![Profiling Model Schematic](schematic.png)
 
-## Installation (Python 3.11+)
+## Installation
 
 ```bash
-python3 -m venv .venv
+python3 -m venv .venv # Python 3.11+
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
