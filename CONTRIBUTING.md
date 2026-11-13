@@ -10,7 +10,7 @@ For branches, commits and pull requests, see [GITWORKFLOW.md](GITWORKFLOW.md).
 | ------------------------ | --------------------- | ---------------------------------------------------------------------------- |
 | 1 · Dialogue dataset     | Adrian, Jaiden        | A frozen, versioned dialogue dataset with a data card                        |
 | 2 · Dialogue Evaluation  | Adrian, Jaiden        | A review of the draft dialogues; its verdicts decide what gets frozen        |
-| 3 · Profiling Evaluation | Nick, HP              | An evaluation procedure with a reported judge–human agreement rate               |
+| 3 · Profiling Evaluation | Nicolas, Haengbok     | An evaluation procedure with a reported judge–human agreement rate               |
 | 4 · Profiler's strategy  | Tongrui, Inigo        | Which profiling strategy is more accurate and makes fewer wrong attributions |
 | 5 · Model comparison     | Waits for GPU compute | A ranking of profiler models with a per-attribute breakdown                  |
 
