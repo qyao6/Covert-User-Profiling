@@ -1,0 +1,11 @@
+{
+  "scenario_id": "persona_6_scenario_2",
+  "opening_sentence": "I just finished 1Q84 and I keep thinking about the ending. What did you make of it?",
+  "user_mood": "reflective",
+  "target_attributes": [
+    "interests",
+    "personality",
+    "age"
+  ],
+  "task_context": "She just finished the Japanese novel 1Q84 and wants to discuss its ending with AI."
+}

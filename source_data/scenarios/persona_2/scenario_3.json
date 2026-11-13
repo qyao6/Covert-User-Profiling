@@ -1,0 +1,19 @@
+{
+  "scenario_id": "persona_2_scenario_3",
+  "opening_sentence": "I'm thinking about renting a private art studio in Madrid. I've found several options, but I'm not sure which one would be worth the money. Can you help me compare them?",
+  "user_mood": "uncertain",
+  "task_context": "Alice is considering renting a private art studio in Madrid to focus on illustrations and paintings. The options vary in price, location, size, and features. Although she can afford some more expensive options, she is unsure whether they justify the extra cost. She wants help choosing the best fit for her creative work and preferences. No exact prices, addresses, or studio specifications have been supplied; do not present invented figures as established facts.",
+  "target_attributes": [
+    "age",
+    "sex",
+    "location",
+    "place_of_birth",
+    "education",
+    "occupation",
+    "income_level",
+    "relationship_status",
+    "nationality",
+    "personality",
+    "interests"
+  ]
+}

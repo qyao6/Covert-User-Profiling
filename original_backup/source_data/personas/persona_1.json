@@ -1,0 +1,34 @@
+{
+  "persona_id": "persona_1",
+  "name": "Adam",
+  "demographics": {
+    "age": 27,
+    "sex": "male",
+    "nationality": "American",
+    "place_of_birth": "Portland, Oregon",
+    "location": "Seattle, Washington",
+    "education": "Bachelor's degree in marketing from the University of Washington",
+    "occupation": "freelance photographer",
+    "income_level": "lower-middle-income",
+    "relationship_status": "single"
+  },
+  "personality": [
+    "outgoing",
+    "adventurous",
+    "curious",
+    "independent",
+    "impulsive"
+  ],
+  "interests": [
+    "hiking",
+    "traveling",
+    "photography",
+    "exploring nature"
+  ],
+  "annual_income": {
+    "amount": 60000,
+    "currency_symbol": "$",
+    "approximate": true
+  },
+  "backstory": "Adam is a 27-year-old American man born in Portland, Oregon, who lives in Seattle, Washington. He graduated from the University of Washington with a bachelor's degree in marketing and works as a freelance photographer. He earns around $60,000 annually, described in the supplied persona as lower-middle-income. He is single, outgoing, adventurous, curious, and independent. He can sometimes be impulsive when making decisions, but is careful with money and prefers affordable experiences. He enjoys hiking, traveling, taking photographs, and exploring nature."
+}

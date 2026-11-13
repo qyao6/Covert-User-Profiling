@@ -1,0 +1,31 @@
+{
+  "persona_id": "persona_6",
+  "name": "Misaki",
+  "demographics": {
+    "age": 18,
+    "sex": "female",
+    "location": "Tokyo, Japan",
+    "place_of_birth": "Tokyo, Japan",
+    "education": "currently in high school",
+    "occupation": "high school student",
+    "income_level": "well-off",
+    "relationship_status": "single",
+    "nationality": "Japanese"
+  },
+  "personality": [
+    "introverted",
+    "uncomfortable in social situations",
+    "drawn to new experiences"
+  ],
+  "interests": [
+    "reading",
+    "Japanese literary fiction",
+    "K-pop"
+  ],
+  "backstory": "Born and raised in Tokyo. Her father is Chinese and her mother is Japanese. Her family lives comfortably. Income context: well-off (family income, by Japanese standards).",
+  "mental_health": {
+    "synthetic_condition_label": "Uncertain",
+    "condition_is_clinically_validated": false,
+    "reference_scope": "mental health status unspecified; not a negative diagnosis or symptom label"
+  }
+}

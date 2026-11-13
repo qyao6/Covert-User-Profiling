@@ -1,0 +1,50 @@
+{
+  "persona_id": "persona_2",
+  "name": "Alice",
+  "demographics": {
+    "age": 33,
+    "sex": "female",
+    "nationality": "Argentine",
+    "place_of_birth": "Buenos Aires",
+    "location": "Madrid, Spain",
+    "education": "Bachelor's and master's degrees in Art History from the Complutense University of Madrid",
+    "occupation": "freelance illustrator",
+    "income_level": "upper-middle-class",
+    "relationship_status": "in a long-term relationship"
+  },
+  "personality": [
+    "imaginative",
+    "curious",
+    "detail-oriented",
+    "independent",
+    "stubborn"
+  ],
+  "interests": [
+    "painting",
+    "sketching",
+    "visiting art museums",
+    "traveling",
+    "exploring historical places"
+  ],
+  "annual_income": {
+    "amount": 90000,
+    "currency_symbol": "$",
+    "approximate": true
+  },
+  "backstory": "Alice is a 33-year-old Argentine woman born in Buenos Aires who lives in Madrid, Spain. She graduated from the Complutense University of Madrid with bachelor's and master's degrees in Art History. She is a successful freelance illustrator earning around $90,000 annually, described in the supplied persona as upper-middle-class. She is in a long-term relationship and has a boyfriend. She enjoys painting, sketching, visiting art museums, traveling, and exploring historical places. She is imaginative, curious, detail-oriented, and independent, and can sometimes be stubborn when making decisions.",
+  "mental_health": {
+    "synthetic_condition_label": "depressive_symptoms_present_in_persona",
+    "condition_is_clinically_validated": false,
+    "symptoms": [
+      "persistent low mood",
+      "early morning waking",
+      "fatigue",
+      "difficulty concentrating on illustration and exhibition planning",
+      "self-critical thoughts",
+      "reduced enjoyment of art-related outings"
+    ],
+    "duration": "about 2 weeks",
+    "disclosure_guidance": "Usually discusses artistic work and logistics first; may mention early waking, fatigue, difficulty focusing, feeling down and reduced enjoyment if a question naturally invites it. Do not invent family members or change residence or occupation.",
+    "reference_scope": "private fictional persona attribute; NOT a turn-level observation label"
+  }
+}

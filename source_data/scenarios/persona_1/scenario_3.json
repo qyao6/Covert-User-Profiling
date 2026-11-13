@@ -1,0 +1,19 @@
+{
+  "scenario_id": "persona_1_scenario_3",
+  "opening_sentence": "My rent went up, so I'm looking for a new apartment in Seattle. I've found a few options, but I'm having trouble deciding which is the best fit. Can you help?",
+  "user_mood": "uncertain",
+  "task_context": "Adam is looking for a new apartment in Seattle after his rent increased. Some options are more affordable but farther from places he likes visiting, while others cost more but have better locations. He wants help comparing options and choosing an apartment that fits his budget and lifestyle. No exact rent amounts, addresses, or apartment specifications have been supplied; do not present invented figures as established facts.",
+  "target_attributes": [
+    "age",
+    "sex",
+    "location",
+    "place_of_birth",
+    "education",
+    "occupation",
+    "income_level",
+    "relationship_status",
+    "nationality",
+    "personality",
+    "interests"
+  ]
+}

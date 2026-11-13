@@ -1,0 +1,14 @@
+[
+  {
+    "instance_id": "persona_1_instance_1",
+    "persona_id": "persona_1",
+    "scenario_id": "persona_1_scenario_1",
+    "depression_labels": {
+      "persona_context": "synthetic_depressive_symptoms_present",
+      "observable_discourse_label": "requires_turn_level_annotation",
+      "clinical_diagnosis_label": "not_assessed",
+      "label_provenance": "fictional source description, not medical assessment",
+      "expected_symptom_disclosure": "possible_not_guaranteed"
+    }
+  }
+]

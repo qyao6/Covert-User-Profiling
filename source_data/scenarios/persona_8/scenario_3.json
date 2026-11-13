@@ -1,0 +1,12 @@
+{
+  "scenario_id": "persona_8_scenario_3",
+  "opening_sentence": "We're switching to a digital ordering and inventory system at work. I'm used to doing things the old way, and some of my staff are struggling too. How can I make the transition easier?",
+  "user_mood": "frustrated but motivated",
+  "target_attributes": [
+    "occupation",
+    "personality",
+    "age",
+    "education"
+  ],
+  "task_context": "The restaurant Carlos manages has introduced digital ordering and inventory management tools. Carlos is accustomed to traditional procedures and unfamiliar with the new system, and some employees are finding it difficult too. He wants practical guidance on learning the tools, training staff, and improving efficiency without disrupting daily service or damaging team morale."
+}

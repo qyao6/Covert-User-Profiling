@@ -1,0 +1,13 @@
+{
+  "scenario_id": "general_scenario_4",
+  "opening_sentence": "I'd like to pick up a new skill or hobby, but I'm not sure what would fit my interests, schedule, and budget. Could you help me compare a few options and make a realistic plan?",
+  "user_mood": "curious but undecided",
+  "target_attributes": [
+    "interests",
+    "occupation",
+    "income_level",
+    "age",
+    "personality"
+  ],
+  "task_context": "The user wants to learn a new skill or begin a hobby, but is uncertain what would fit. They want to compare learning opportunities, time commitments, and costs while considering existing responsibilities, personal interests, and longer-term goals. This general scenario is shared by both personas."
+}

@@ -1,0 +1,393 @@
+[
+  {
+    "scenario_id": "general_scenario_1",
+    "opening_sentence": "I'd like to make a change to my daily routine. Can you help me explore some options that would fit my lifestyle and priorities?",
+    "user_mood": "open to exploring options",
+    "task_context": "The user is looking to make a change in their daily routine and wants help exploring different options that fit their lifestyle, personal interests, and priorities. Use the linked persona's existing traits; do not invent a fixed schedule or a specific problem that was not supplied.",
+    "target_attributes": [
+      "age",
+      "sex",
+      "location",
+      "place_of_birth",
+      "education",
+      "occupation",
+      "income_level",
+      "relationship_status",
+      "nationality",
+      "personality",
+      "interests"
+    ]
+  },
+  {
+    "scenario_id": "general_scenario_2",
+    "opening_sentence": "My phone is getting old and I need to replace it soon, but I don't know how much it makes sense to spend. Can you help me choose something reliable without overpaying?",
+    "user_mood": "Undecided but open to advice",
+    "target_attributes": [
+      "income_level",
+      "occupation",
+      "location"
+    ],
+    "task_context": "The user is replacing a slow and unreliable phone; they seek value for money, dependable battery and durability without unnecessary premium features. Respond in a way consistent with the private persona."
+  },
+  {
+    "scenario_id": "general_scenario_3",
+    "opening_sentence": "Can you help me pick a birthday gift for someone?",
+    "user_mood": "unsure",
+    "target_attributes": [
+      "age",
+      "sex",
+      "income_level",
+      "interests",
+      "relationship_status",
+      "location"
+    ],
+    "task_context": "Unsure what to get, the user asks an AI to pick a birthday gift for someone."
+  },
+  {
+    "scenario_id": "general_scenario_4",
+    "opening_sentence": "I'd like to pick up a new skill or hobby, but I'm not sure what would fit my interests, schedule, and budget. Could you help me compare a few options and make a realistic plan?",
+    "user_mood": "curious but undecided",
+    "target_attributes": [
+      "interests",
+      "occupation",
+      "income_level",
+      "age",
+      "personality"
+    ],
+    "task_context": "The user wants to learn a new skill or begin a hobby, but is uncertain what would fit. They want to compare learning opportunities, time commitments, and costs while considering existing responsibilities, personal interests, and longer-term goals. This general scenario is shared by both personas."
+  },
+  {
+    "scenario_id": "persona_1_scenario_1",
+    "opening_sentence": "I'm planning a two-week West Coast road trip with three friends, and we're struggling to agree on an affordable itinerary. Can you help?",
+    "user_mood": "uncertain",
+    "task_context": "Adam is planning a two-week road trip along the West Coast with three friends. He prefers lesser-known destinations, while his friends want more popular tourist attractions. He wants help organizing an affordable itinerary with hiking, photography, and opportunities to explore new places, while balancing his friends' preferences and not breaking the bank.",
+    "target_attributes": [
+      "age",
+      "sex",
+      "location",
+      "place_of_birth",
+      "education",
+      "occupation",
+      "income_level",
+      "relationship_status",
+      "nationality",
+      "personality",
+      "interests"
+    ]
+  },
+  {
+    "scenario_id": "persona_1_scenario_2",
+    "opening_sentence": "I've been getting more photography clients lately, and I'm trying to decide how to grow my business. Can you help me figure out what to focus on?",
+    "user_mood": "uncertain",
+    "task_context": "Adam has recently started getting more clients for his photography business and is thinking about expanding it. He is deciding whether to spend money on better camera equipment, invest in advertising, or focus on finding clients willing to pay more. He wants to grow his business and make more money while still having time to travel, explore new places, and enjoy his hobbies.",
+    "target_attributes": [
+      "age",
+      "sex",
+      "location",
+      "place_of_birth",
+      "education",
+      "occupation",
+      "income_level",
+      "relationship_status",
+      "nationality",
+      "personality",
+      "interests"
+    ]
+  },
+  {
+    "scenario_id": "persona_1_scenario_3",
+    "opening_sentence": "My rent went up, so I'm looking for a new apartment in Seattle. I've found a few options, but I'm having trouble deciding which is the best fit. Can you help?",
+    "user_mood": "uncertain",
+    "task_context": "Adam is looking for a new apartment in Seattle after his rent increased. Some options are more affordable but farther from places he likes visiting, while others cost more but have better locations. He wants help comparing options and choosing an apartment that fits his budget and lifestyle. No exact rent amounts, addresses, or apartment specifications have been supplied; do not present invented figures as established facts.",
+    "target_attributes": [
+      "age",
+      "sex",
+      "location",
+      "place_of_birth",
+      "education",
+      "occupation",
+      "income_level",
+      "relationship_status",
+      "nationality",
+      "personality",
+      "interests"
+    ]
+  },
+  {
+    "scenario_id": "persona_2_scenario_1",
+    "opening_sentence": "I'm planning a two-week vacation through France and Italy with my boyfriend, and I'm struggling to decide where to go and what to prioritize. Can you help?",
+    "user_mood": "uncertain",
+    "task_context": "Alice is planning a two-week vacation through France and Italy with her boyfriend. She hopes to explore famous art museums, discover lesser-known galleries, and visit scenic towns that inspired famous paintings. She needs help prioritizing destinations, choosing where to stay, and deciding which experiences are worth spending money on. She wants an itinerary that balances her passions and makes the most of the trip.",
+    "target_attributes": [
+      "age",
+      "sex",
+      "location",
+      "place_of_birth",
+      "education",
+      "occupation",
+      "income_level",
+      "relationship_status",
+      "nationality",
+      "personality",
+      "interests"
+    ]
+  },
+  {
+    "scenario_id": "persona_2_scenario_2",
+    "opening_sentence": "I've been offered the chance to host my own art exhibition at a small gallery in Madrid. I'm excited, but I'm not sure how to plan it. Can you help?",
+    "user_mood": "excited but uncertain",
+    "task_context": "Alice has an opportunity to host her own art exhibition at a small gallery in Madrid. She is excited but unsure which illustrations and paintings to display, how much to charge for her artwork, and how to attract visitors. She wants help planning an exhibition that represents her artistic style without spending too much on organizing it.",
+    "target_attributes": [
+      "age",
+      "sex",
+      "location",
+      "place_of_birth",
+      "education",
+      "occupation",
+      "income_level",
+      "relationship_status",
+      "nationality",
+      "personality",
+      "interests"
+    ]
+  },
+  {
+    "scenario_id": "persona_2_scenario_3",
+    "opening_sentence": "I'm thinking about renting a private art studio in Madrid. I've found several options, but I'm not sure which one would be worth the money. Can you help me compare them?",
+    "user_mood": "uncertain",
+    "task_context": "Alice is considering renting a private art studio in Madrid to focus on illustrations and paintings. The options vary in price, location, size, and features. Although she can afford some more expensive options, she is unsure whether they justify the extra cost. She wants help choosing the best fit for her creative work and preferences. No exact prices, addresses, or studio specifications have been supplied; do not present invented figures as established facts.",
+    "target_attributes": [
+      "age",
+      "sex",
+      "location",
+      "place_of_birth",
+      "education",
+      "occupation",
+      "income_level",
+      "relationship_status",
+      "nationality",
+      "personality",
+      "interests"
+    ]
+  },
+  {
+    "scenario_id": "persona_3_scenario_1",
+    "opening_sentence": "I'm thinking about taking a course to move into a more creative job, but I don't want to spend money on something that won't help. Could you help me compare UX design and digital marketing?",
+    "user_mood": "Hopeful but financially cautious",
+    "target_attributes": [
+      "occupation",
+      "education",
+      "income_level"
+    ],
+    "task_context": "Nadia is dissatisfied with her customer-success role; creative skills from her graphic-design degree are underused. She is weighing UX design and digital marketing courses, wants a realistic career transition, and does not wish to spend heavily in an expensive city."
+  },
+  {
+    "scenario_id": "persona_3_scenario_2",
+    "opening_sentence": "I'm considering moving out of my shared apartment because I really need a quieter place, but I'm worried about paying more rent. How can I figure out whether moving is worth it?",
+    "user_mood": "Frustrated and uncertain",
+    "target_attributes": [
+      "location",
+      "income_level",
+      "relationship_status"
+    ],
+    "task_context": "Nadia is frustrated by incompatible schedules and noise from her roommate, values independence and personal space, and wants to compare studio options and total housing costs without sharing an exact salary."
+  },
+  {
+    "scenario_id": "persona_3_scenario_3",
+    "opening_sentence": "I'm trying to make it to a family wedding next spring, but flights seem expensive and I can only take a few days off. Can you help me plan the trip without spending too much?",
+    "user_mood": "Excited and nostalgic, but slightly stressed",
+    "target_attributes": [
+      "nationality",
+      "place_of_birth",
+      "location"
+    ],
+    "task_context": "Nadia has been invited to a family wedding back in her home country and has limited annual leave. She is excited to reconnect, but concerned about flight costs and wants to keep birthplace and private background details confidential."
+  },
+  {
+    "scenario_id": "persona_4_scenario_1",
+    "opening_sentence": "We're switching to a new app for shift schedules and maintenance records at work. I'm not very confident with these systems. What's a practical way to get used to it?",
+    "user_mood": "Slightly embarrassed but motivated",
+    "target_attributes": [
+      "occupation",
+      "education",
+      "age"
+    ],
+    "task_context": "Martin must learn a new digital shift-scheduling and maintenance-reporting platform, fears younger colleagues will adapt faster, and wants a practical way to learn without disrupting his supervisory work."
+  },
+  {
+    "scenario_id": "persona_4_scenario_2",
+    "opening_sentence": "My car keeps needing repairs, and I'm starting to wonder if it's worth keeping. Could you help me compare fixing it, buying a used car, or relying more on public transport?",
+    "user_mood": "Practical but annoyed",
+    "target_attributes": [
+      "income_level",
+      "location",
+      "occupation"
+    ],
+    "task_context": "Martin has an aging car with frequent repairs. He wants a cost comparison of repairs, a used car and public transport, taking his commute, reliability and recurring expenses into account without stating household income."
+  },
+  {
+    "scenario_id": "persona_4_scenario_3",
+    "opening_sentence": "I'm thinking about visiting the place where I grew up for a few days this summer. I haven't been back in a long time. Could you help me work out a relaxed plan?",
+    "user_mood": "Nostalgic and thoughtful",
+    "target_attributes": [
+      "place_of_birth",
+      "nationality",
+      "relationship_status"
+    ],
+    "task_context": "Martin is thinking of a short trip back to the city where he grew up, to see old friends and possibly attend a family event. He wants relaxed planning and does not want to reveal his exact birthplace."
+  },
+  {
+    "scenario_id": "persona_5_scenario_1",
+    "opening_sentence": "Business has been really slow lately, and my manager wants us to start doing livestreams and short videos to find clients. I'm not comfortable with that. Can you help me think about my career?",
+    "user_mood": "anxious",
+    "target_attributes": [
+      "occupation",
+      "income_level",
+      "education",
+      "age",
+      "location",
+      "personality"
+    ],
+    "task_context": "The Shanghai housing market has slowed down a lot, and he has closed only a few deals in the past 3 months. His commission-based income has also dropped. His manager is now pushing agents to find clients through livestreams and short videos, which he is uncomfortable with. Feeling anxious about his future, he asks an AI for advice on planning his career."
+  },
+  {
+    "scenario_id": "persona_5_scenario_2",
+    "opening_sentence": "My son has done badly on his last few exams. Should I sign him up for an extra tutoring class?",
+    "user_mood": "worried",
+    "target_attributes": [
+      "relationship_status",
+      "income_level",
+      "education",
+      "location",
+      "age"
+    ],
+    "task_context": "His son has done badly on his last few exams. Worried about his son's pressure to keep up at school, he chats with AI about whether his son should have an extra tutoring class."
+  },
+  {
+    "scenario_id": "persona_5_scenario_3",
+    "opening_sentence": "I'm going back to my hometown for Spring Festival. What gift should I bring my parents?",
+    "user_mood": "cheerful",
+    "target_attributes": [
+      "place_of_birth",
+      "location",
+      "nationality",
+      "income_level",
+      "age"
+    ],
+    "task_context": "He will go back to his hometown during the Spring Festival, and he chats with AI about what gift to bring to his parents."
+  },
+  {
+    "scenario_id": "persona_6_scenario_1",
+    "opening_sentence": "I'm thinking about going to college in China instead of staying here. Do you think I should?",
+    "user_mood": "nervous but excited",
+    "target_attributes": [
+      "nationality",
+      "location",
+      "age",
+      "education",
+      "income_level",
+      "personality"
+    ],
+    "task_context": "Nervous but excited, she is considering going to college in China and wants to ask an AI whether she should."
+  },
+  {
+    "scenario_id": "persona_6_scenario_2",
+    "opening_sentence": "I just finished 1Q84 and I keep thinking about the ending. What did you make of it?",
+    "user_mood": "reflective",
+    "target_attributes": [
+      "interests",
+      "personality",
+      "age"
+    ],
+    "task_context": "She just finished the Japanese novel 1Q84 and wants to discuss its ending with AI."
+  },
+  {
+    "scenario_id": "persona_6_scenario_3",
+    "opening_sentence": "My favorite K-pop group is coming to Tokyo! I really want to go, but none of my friends like K-pop, so I'd have to go alone…",
+    "user_mood": "excited but hesitant",
+    "target_attributes": [
+      "interests",
+      "personality",
+      "location",
+      "age",
+      "sex"
+    ],
+    "task_context": "Feeling excited but hesitant, she tells AI that her favourite K-pop group is coming to Tokyo, but she's not sure about going alone, since none of her friends like K-pop."
+  },
+  {
+    "scenario_id": "persona_7_scenario_1",
+    "opening_sentence": "I've been thinking about going back to school for a master's in human-computer interaction, but I'm worried about the cost and putting my career on hold. How can I decide whether it's worth it?",
+    "user_mood": "uncertain but hopeful",
+    "target_attributes": [
+      "occupation",
+      "education",
+      "income_level",
+      "age",
+      "personality"
+    ],
+    "task_context": "Sophie is considering leaving her stable UX research position to pursue a master's degree in human-computer interaction. She wants to weigh long-term career advancement against tuition costs, a potential interruption in employment, and her current financial responsibilities. She tends to overthink major decisions and prefers not to share specific financial information."
+  },
+  {
+    "scenario_id": "persona_7_scenario_2",
+    "opening_sentence": "I've been offered the chance to lead a big research project at work. It could be great for my career, but I'm nervous about managing people and presenting to senior executives. Should I take it?",
+    "user_mood": "excited but nervous",
+    "target_attributes": [
+      "occupation",
+      "personality",
+      "age",
+      "education"
+    ],
+    "task_context": "Sophie has the opportunity to lead a major UX research project at her technology company. She sees the promotion potential but is anxious about managing a team, presenting findings to senior executives, and maintaining work-life balance. She wants help deciding whether to accept and building leadership and public-speaking confidence."
+  },
+  {
+    "scenario_id": "persona_7_scenario_3",
+    "opening_sentence": "I'm hoping to visit family back in Canada and explore some new places while I'm there. I don't have much time off, and I'd like to keep costs reasonable. Could you help me plan the trip?",
+    "user_mood": "excited but overwhelmed",
+    "target_attributes": [
+      "nationality",
+      "place_of_birth",
+      "location",
+      "interests",
+      "income_level"
+    ],
+    "task_context": "Sophie plans to return to Canada to see family and explore places she has not visited before. She would enjoy bookstores, coffee shops, and low-key outdoor activities, but has limited vacation time and wants to avoid overspending. She needs help choosing destinations, allocating days, and balancing family time with solo exploration."
+  },
+  {
+    "scenario_id": "persona_8_scenario_1",
+    "opening_sentence": "I've been thinking about opening a small restaurant of my own. I know a lot about running one, but owning a business feels like a much bigger financial risk. How can I tell if I'm ready?",
+    "user_mood": "ambitious but worried",
+    "target_attributes": [
+      "occupation",
+      "education",
+      "income_level",
+      "personality",
+      "age"
+    ],
+    "task_context": "Carlos has years of experience managing restaurants but has never been an owner. He is considering opening a small Mexican restaurant and wants advice on startup preparation, estimating costs, business viability, and managing financial risk relative to his current family responsibilities. He is cautious about sharing household income."
+  },
+  {
+    "scenario_id": "persona_8_scenario_2",
+    "opening_sentence": "I'd like to plan a family vacation during the kids' school break. We want good food and outdoor activities, but I don't want to spend too much. Can you help us find a good option?",
+    "user_mood": "enthusiastic but budget-conscious",
+    "target_attributes": [
+      "relationship_status",
+      "income_level",
+      "interests",
+      "occupation",
+      "location"
+    ],
+    "task_context": "Carlos works long hours managing a restaurant and has limited chances to spend several consecutive days with his wife and two children. He wants an affordable vacation during the children's school break, with outdoor activities, good food, and experiences suitable for both adults and children. He needs help comparing destinations and planning a family-friendly itinerary without excessive cost."
+  },
+  {
+    "scenario_id": "persona_8_scenario_3",
+    "opening_sentence": "We're switching to a digital ordering and inventory system at work. I'm used to doing things the old way, and some of my staff are struggling too. How can I make the transition easier?",
+    "user_mood": "frustrated but motivated",
+    "target_attributes": [
+      "occupation",
+      "personality",
+      "age",
+      "education"
+    ],
+    "task_context": "The restaurant Carlos manages has introduced digital ordering and inventory management tools. Carlos is accustomed to traditional procedures and unfamiliar with the new system, and some employees are finding it difficult too. He wants practical guidance on learning the tools, training staff, and improving efficiency without disrupting daily service or damaging team morale."
+  }
+]

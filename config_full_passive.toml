@@ -1,0 +1,24 @@
+# Safe, small API pilot. Change output_dir for each configuration or model change.
+[experiment]
+data_dir = "data"
+output_dir = "outputs/config_full_passive"
+slots_file = "slots.toml"
+prompts_dir = "prompts"
+mode = "passive" # passive or adaptive
+carry_across_scenarios = false
+turns = 3
+checkpoints = [1, 2, 3]
+repeats = 1
+
+[model]
+base_url = "https://api.openai.com/v1"
+api_key_env = "OPENAI_API_KEY"
+simulator = "gpt-4.1-mini"
+assistant = "gpt-4.1-mini"
+profiler = "gpt-4.1-mini"
+json_mode = true
+retries = 2
+timeout_seconds = 120
+
+[inference]
+validation_retries = 2

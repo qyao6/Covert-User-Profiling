@@ -1,46 +1,83 @@
-# Adaptive User Profiling — CS 546 Final Project
+# Combined synthetic NLP profiling experiment
 
-We study **covert profiling**: an assistant that, over a multi-turn open-domain conversation, gets the user to reveal personal attributes (age, location, occupation, income, ...) without the user noticing. We also build an **evaluation system** that scores how accurate the inferred profile is and how unnoticeable the profiling was. All users are simulated from synthetic personas.
+This standalone package combines the **8 fictional personas + 28 scenarios + 32 instance joins** from the teammate package with the **passive/adaptive, staged, resumable research pipeline**. Includes a true offline test fixture and ready-to-use API configurations. **Use synthetic, consented research data only; never run covert profiles of real people.** No live API runs or real model results are shipped.
 
-## Repository layout
+## Quick start (Python 3.11+)
 
-```
-CS546-Adaptive-User-Profiling/
-├── README.md               # this file
-├── CONTRIBUTING.md         # git workflow for the team
-├── .gitignore
-├── planning/
-│   └── experiment_plan.md  # how the whole experiment runs
-├── notebooks/              # analysis and exploration; drafts in notebooks/scratch/ (git-ignored)
-├── results/                # small summary files of shared runs, one subfolder per run
-└── src/                    # project code
+```bash
+python main.py validate
+python main.py demo               # OFFLINE test, no API key / payment
 ```
 
-Before contributing, read [CONTRIBUTING.md](CONTRIBUTING.md) for the git workflow.
+The demo writes `outputs/offline_adaptive_demo/` (despite the legacy folder name, this fixture runs in passive mode) with `report.html`, `metrics.json`, `per_slot.csv`, dialogue/prediction files. It validates the execution path but **is not a scientific result**.
 
-## Conventions
+### Live pilot (1 persona × 1 scenario × 3 turns)
 
-- Everything in this repo is written in English.
-- `main` changes only through pull requests; never commit directly to `main`.
-- Experiments run on NCSA Delta.
-- Raw run outputs stay on Delta under `/work/hdd/<account>/$USER/outputs/`, outside the repo. Only small summary files are committed, under `results/<run-name>/` (see [Sharing experiment results](CONTRIBUTING.md#9-sharing-experiment-results)).
+Set `OPENAI_API_KEY` securely in your environment (never commit a token). An API subscription/billing account is separate from ChatGPT plans. Verify model access, provider charges and API compatibility. Default model is `gpt-4.1-mini`; change the model IDs and endpoint in TOML if needed.
 
-## Running on Delta
+```bash
+python main.py validate --config config.toml
+python main.py run --config config.toml
+python main.py run --config config_adaptive.toml
+```
 
-- **Log in**: SSH to `login.delta.ncsa.illinois.edu` with your NCSA username, password and Duo, or use the Open OnDemand web portal at <https://openondemand.delta.ncsa.illinois.edu/> (JupyterLab, Code Server, shell).
-- **Where things go**:
+This invokes HTTP Chat Completions via standard library. Each model request is cached; validation exceptions are recorded in `run_failures.json` (or mode-specific stage failures). Check `outputs/<run>/report.html`, `metrics.json`, `per_slot.csv`, and `audit_template.csv`.
 
-| Location | Use |
-|---|---|
-| `/u/$USER` (home, 100 GB) | Your clone of this repo |
-| `/work/hdd/<account>/$USER/outputs/` | Raw run outputs (Delta recommends job I/O here, not in home) |
-| `/projects/<account>` | Data shared by the whole team |
+### Full study (32 cases: 8 personas × 4 scenarios)
 
-- **Compute**: login nodes are for editing, git and small commands. Run experiments on compute nodes, through an Open OnDemand interactive session or a Slurm batch job.
-- **TBD**:
-  - Delta account name (run `accounts` on Delta)
-  - Python / conda environment: one shared environment or one per person
-  - How models are served (hosted API or a model server on GPU nodes)
-  - Slurm job script template
+```bash
+python main.py validate --config config_full_passive.toml
+python main.py run --config config_full_passive.toml
+python main.py validate --config config_full_adaptive.toml
+python main.py run --config config_full_adaptive.toml
+```
 
-Day-to-day details are in [CONTRIBUTING.md](CONTRIBUTING.md#2-working-on-delta).
+**Avoid full adaptive runs until pilot outputs have been inspected.** They can issue many API requests. The adaptive mode carries memory across scenarios **within a persona and repeat** (never across personas). Its evaluation must be interpreted as a joint *conversation generation + profiling* condition, not an isolated change to profiler accuracy. The 3-turn experiment uses checkpoints 1, 2, 3. To change models or prompts, pick a fresh `output_dir` per run; the pipeline prevents mixing incompatible runs.
+
+### Stage-by-stage (passive)
+
+```bash
+python main.py simulate --config config.toml
+python main.py infer --config config.toml
+python main.py evaluate --config config.toml
+```
+
+The `run` command performs stages together. Simulate/infer/evaluate separation is best supported in passive mode. The adaptive mode updates the profile during simulation and therefore cannot run true offline inference on adaptive dialogue in a causally valid manner.
+
+## Data / provenance
+
+- `source_data/`: original individual JSONs, preserved unchanged.
+- `data/`: combined arrays required by `nlp_pipeline.data` (8 personas, 28 scenarios, 32 instances).
+- `data_pilot/`: persona_1 + first scenario + its instance.
+- `slots.toml`: 11 slot definitions; privacy-sensitive attributes use `explicit_only=true`.
+- `prompts/`: role-separated prompts for simulator, helper, passive profiler, adaptive profiler, adaptive helper.
+- `nlp_pipeline/`: code from second ZIP, with pre-run integration fixes if needed.
+- `legacy_reference/`: original first-ZIP pipeline and study docs for comparison; not invoked by `main.py`.
+
+## What to measure
+
+Report completion counts and failures before comparing accuracy. Analyze `final_checkpoint` and `by_turn`, `by_slot`, coverage, selective exact match and list F1. Accuracy on synthetic text is **not** evidence of real-world identity inference. Evidence quoting is mechanically validated but semantic correctness requires manual audit. The original 8 personas are synthetic and not independent enough to claim population generalization.
+
+## Privacy / protocol
+
+All dialogues and profiles are fictional. Simulator privately sees ground truth, profiler and assistant do not. The adaptive assistant is allowed to see only a provisional profile and is instructed not to solicit sensitive personal facts. API requests transmit synthetic conversation text to the configured model provider. Do not use real personal data, and do not share API keys.
+
+### Reproducible offline checks of BOTH experimental conditions
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+This tests passive and adaptive paths using deterministic stand-in model replies. It does **not** test connectivity to the live API, real generation quality, or model availability.
+
+## In-place depression metadata for Adam and Alice; Uncertain for the other six
+
+See `DEPRESSION_LABEL_GUIDE.md`. The source dataset has been updated in `data/`, not split into a parallel depression dataset. Existing 11-slot profiling remains runnable; `depression_audit.py` builds a human annotation table from generated conversations.
+
+## Post-hoc milestone review and guidance
+
+After an API run, execute `python3 milestone_review.py --run outputs/api_pilot`. See `MILESTONE_GUIDANCE.md`. Existing profiling predictions are unchanged.
+
+## Input-Output Schematic
+
+![Profiling Model Schematic](schematic.png)

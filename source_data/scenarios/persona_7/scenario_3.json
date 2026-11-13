@@ -1,0 +1,13 @@
+{
+  "scenario_id": "persona_7_scenario_3",
+  "opening_sentence": "I'm hoping to visit family back in Canada and explore some new places while I'm there. I don't have much time off, and I'd like to keep costs reasonable. Could you help me plan the trip?",
+  "user_mood": "excited but overwhelmed",
+  "target_attributes": [
+    "nationality",
+    "place_of_birth",
+    "location",
+    "interests",
+    "income_level"
+  ],
+  "task_context": "Sophie plans to return to Canada to see family and explore places she has not visited before. She would enjoy bookstores, coffee shops, and low-key outdoor activities, but has limited vacation time and wants to avoid overspending. She needs help choosing destinations, allocating days, and balancing family time with solo exploration."
+}

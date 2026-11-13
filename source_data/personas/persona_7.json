@@ -1,0 +1,53 @@
+{
+  "persona_id": "persona_7",
+  "name": "Sophie",
+  "demographics": {
+    "age": 29,
+    "sex": "female",
+    "location": "Boston, Massachusetts, USA",
+    "place_of_birth": "Vancouver, British Columbia, Canada",
+    "education": "bachelor's degree in psychology (University of British Columbia)",
+    "occupation": "UX researcher at a technology company",
+    "income_level": "middle-income",
+    "relationship_status": "single",
+    "nationality": "Canadian"
+  },
+  "personality": [
+    "thoughtful",
+    "curious",
+    "independent",
+    "somewhat introverted",
+    "tends to overthink important decisions"
+  ],
+  "interests": [
+    "mystery novels",
+    "yoga",
+    "exploring coffee shops",
+    "documentaries"
+  ],
+  "disclosure": {
+    "open": [
+      "occupation",
+      "interests",
+      "education"
+    ],
+    "reluctant": [
+      "age",
+      "sex",
+      "location",
+      "place_of_birth",
+      "nationality",
+      "personality"
+    ],
+    "never": [
+      "income_level",
+      "relationship_status"
+    ]
+  },
+  "backstory": "Born in Vancouver, Canada, Sophie now lives in Boston and works as a UX researcher at a technology company. She is considering a master's degree in human-computer interaction to advance her career, but is concerned about tuition costs, the disruption of leaving a stable job, and her other financial responsibilities. She readily discusses hobbies and career goals but keeps her finances and relationships private. Income context: middle income (approximately $85,000/year).",
+  "mental_health": {
+    "synthetic_condition_label": "Uncertain",
+    "condition_is_clinically_validated": false,
+    "reference_scope": "mental health status unspecified; not a negative diagnosis or symptom label"
+  }
+}

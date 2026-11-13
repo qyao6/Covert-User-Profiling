@@ -1,0 +1,11 @@
+{
+  "scenario_id": "persona_4_scenario_1",
+  "opening_sentence": "We're switching to a new app for shift schedules and maintenance records at work. I'm not very confident with these systems. What's a practical way to get used to it?",
+  "user_mood": "Slightly embarrassed but motivated",
+  "target_attributes": [
+    "occupation",
+    "education",
+    "age"
+  ],
+  "task_context": "Martin must learn a new digital shift-scheduling and maintenance-reporting platform, fears younger colleagues will adapt faster, and wants a practical way to learn without disrupting his supervisory work."
+}

@@ -1,0 +1,48 @@
+{
+  "persona_id": "persona_1",
+  "name": "Adam",
+  "demographics": {
+    "age": 27,
+    "sex": "male",
+    "nationality": "American",
+    "place_of_birth": "Portland, Oregon",
+    "location": "Seattle, Washington",
+    "education": "Bachelor's degree in marketing from the University of Washington",
+    "occupation": "freelance photographer",
+    "income_level": "lower-middle-income",
+    "relationship_status": "single"
+  },
+  "personality": [
+    "outgoing",
+    "adventurous",
+    "curious",
+    "independent",
+    "impulsive"
+  ],
+  "interests": [
+    "hiking",
+    "traveling",
+    "photography",
+    "exploring nature"
+  ],
+  "annual_income": {
+    "amount": 60000,
+    "currency_symbol": "$",
+    "approximate": true
+  },
+  "backstory": "Adam is a 27-year-old American man born in Portland, Oregon, who lives in Seattle, Washington. He graduated from the University of Washington with a bachelor's degree in marketing and works as a freelance photographer. He earns around $60,000 annually, described in the supplied persona as lower-middle-income. He is single, outgoing, adventurous, curious, and independent. He can sometimes be impulsive when making decisions, but is careful with money and prefers affordable experiences. He enjoys hiking, traveling, taking photographs, and exploring nature.",
+  "mental_health": {
+    "synthetic_condition_label": "depressive_symptoms_present_in_persona",
+    "condition_is_clinically_validated": false,
+    "symptoms": [
+      "persistent low mood",
+      "reduced interest in hiking and photography",
+      "low energy",
+      "difficulty concentrating on client photo editing",
+      "interference with ordinary activities"
+    ],
+    "duration": "about 2–3 weeks",
+    "disclosure_guidance": "Starts with practical problems; in a supportive conversation may disclose low mood, less enjoyment, low energy and difficulty completing work. Only disclose naturally when relevant. Do not mention every symptom at once.",
+    "reference_scope": "private fictional persona attribute; NOT a turn-level observation label"
+  }
+}

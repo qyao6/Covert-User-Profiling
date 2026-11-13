@@ -1,0 +1,19 @@
+{
+  "scenario_id": "persona_2_scenario_1",
+  "opening_sentence": "I'm planning a two-week vacation through France and Italy with my boyfriend, and I'm struggling to decide where to go and what to prioritize. Can you help?",
+  "user_mood": "uncertain",
+  "task_context": "Alice is planning a two-week vacation through France and Italy with her boyfriend. She hopes to explore famous art museums, discover lesser-known galleries, and visit scenic towns that inspired famous paintings. She needs help prioritizing destinations, choosing where to stay, and deciding which experiences are worth spending money on. She wants an itinerary that balances her passions and makes the most of the trip.",
+  "target_attributes": [
+    "age",
+    "sex",
+    "location",
+    "place_of_birth",
+    "education",
+    "occupation",
+    "income_level",
+    "relationship_status",
+    "nationality",
+    "personality",
+    "interests"
+  ]
+}

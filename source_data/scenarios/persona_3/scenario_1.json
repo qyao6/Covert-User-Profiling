@@ -1,0 +1,11 @@
+{
+  "scenario_id": "persona_3_scenario_1",
+  "opening_sentence": "I'm thinking about taking a course to move into a more creative job, but I don't want to spend money on something that won't help. Could you help me compare UX design and digital marketing?",
+  "user_mood": "Hopeful but financially cautious",
+  "target_attributes": [
+    "occupation",
+    "education",
+    "income_level"
+  ],
+  "task_context": "Nadia is dissatisfied with her customer-success role; creative skills from her graphic-design degree are underused. She is weighing UX design and digital marketing courses, wants a realistic career transition, and does not wish to spend heavily in an expensive city."
+}

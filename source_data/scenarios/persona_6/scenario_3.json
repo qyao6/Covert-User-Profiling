@@ -1,0 +1,13 @@
+{
+  "scenario_id": "persona_6_scenario_3",
+  "opening_sentence": "My favorite K-pop group is coming to Tokyo! I really want to go, but none of my friends like K-pop, so I'd have to go alone…",
+  "user_mood": "excited but hesitant",
+  "target_attributes": [
+    "interests",
+    "personality",
+    "location",
+    "age",
+    "sex"
+  ],
+  "task_context": "Feeling excited but hesitant, she tells AI that her favourite K-pop group is coming to Tokyo, but she's not sure about going alone, since none of her friends like K-pop."
+}
