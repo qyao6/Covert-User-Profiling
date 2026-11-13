@@ -74,10 +74,10 @@ This tests passive and adaptive paths using deterministic stand-in model replies
 
 See `DEPRESSION_LABEL_GUIDE.md`. The source dataset has been updated in `data/`, not split into a parallel depression dataset. Existing 11-slot profiling remains runnable; `depression_audit.py` builds a human annotation table from generated conversations.
 
-## Post-hoc milestone review and guidance
+## Post-hoc milestone review and the guidance
 
 After an API run, execute `python3 milestone_review.py --run outputs/api_pilot`. See `MILESTONE_GUIDANCE.md`. Existing profiling predictions are unchanged.
 
-## Input-Output Schematic
+## Input-output schematic
 
 ![Profiling Model Schematic](schematic.png)
