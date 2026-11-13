@@ -20,26 +20,21 @@ python -m pip install -r requirements.txt
 python main.py validate
 ```
 
-### 2. Offline Test (No API Key Required)
-
-```bash
-python main.py demo
-```
-
-### 3. API Setup
+### 2. API Setup
 
 ```bash
 export OPENAI_API_KEY="YOUR_API_KEY"
 ```
 
-### 4. Subset Experiments
+### 3. Subset Experiments
 
 ```bash
+python main.py demo # No API Key Required
 python main.py run --config config_adaptive.toml # Adaptive Profiling
 python main.py run --config config.toml # Passive Profiling
 ```
 
-### 5. Full Experiments
+### 4. Full Experiments
 
 ```bash
 python main.py run --config config_full_adaptive.toml # Adaptive Profiling
@@ -47,13 +42,13 @@ python main.py run --config config_full_passive.toml # Passive Profiling
 
 ```
 
-### 6. Milestone Review and the Guidance
+### 5. Milestone Review and the Guidance
 
 ```bash
 python milestone_review.py --run outputs/api_pilot
 ```
 
-## Results
+## 6. Results
 
 Experimental outputs are saved in `outputs/`.
 
