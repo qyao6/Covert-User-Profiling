@@ -1,6 +1,6 @@
 # Combined synthetic NLP profiling experiment
 
-This standalone package combines the code implementations of Nicolas Rincon-Speranza and adds supplements. 
+This package combines the code implementations of Nicolas Rincon-Speranza and adds supplements. 
 
 ## Quick start (Python 3.11+)
 
