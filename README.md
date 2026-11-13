@@ -1,6 +1,6 @@
 # Combined synthetic NLP profiling experiment
 
-This standalone package combines the **8 fictional personas + 28 scenarios + 32 instance joins** from the teammate package with the **passive/adaptive, staged, resumable research pipeline**. Includes a true offline test fixture and ready-to-use API configurations. **Use synthetic, consented research data only; never run covert profiles of real people.** No live API runs or real model results are shipped.
+This standalone package combines the code implementations of Nicolas Rincon-Speranza and adds supplements. 
 
 ## Quick start (Python 3.11+)
 
