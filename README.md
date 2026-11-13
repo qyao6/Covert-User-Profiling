@@ -7,7 +7,8 @@ We study **covert profiling**: an assistant that, over a multi-turn open-domain 
 ```
 CS546-Adaptive-User-Profiling/
 ├── README.md               # this file
-├── CONTRIBUTING.md         # git workflow for the team
+├── CONTRIBUTING.md         # workstreams: who does what, how tracks connect
+├── GITWORKFLOW.md          # git workflow for the team
 ├── .gitignore
 ├── planning/
 │   └── experiment_plan.md  # how the whole experiment runs
@@ -16,14 +17,14 @@ CS546-Adaptive-User-Profiling/
 └── src/                    # project code
 ```
 
-Before contributing, read [CONTRIBUTING.md](CONTRIBUTING.md) for the git workflow.
+Before contributing, read [CONTRIBUTING.md](CONTRIBUTING.md) for the workstreams and [GITWORKFLOW.md](GITWORKFLOW.md) for the git workflow.
 
 ## Conventions
 
 - Everything in this repo is written in English.
 - `main` changes only through pull requests; never commit directly to `main`.
 - Experiments run on NCSA Delta.
-- Raw run outputs stay on Delta under `/work/hdd/<account>/$USER/outputs/`, outside the repo. Only small summary files are committed, under `results/<run-name>/` (see [Sharing experiment results](CONTRIBUTING.md#9-sharing-experiment-results)).
+- Raw run outputs stay on Delta under `/work/hdd/<account>/$USER/outputs/`, outside the repo. Only small summary files are committed, under `results/<run-name>/` (see [Sharing experiment results](GITWORKFLOW.md#8-sharing-experiment-results)).
 
 ## Running on Delta
 
@@ -43,4 +44,3 @@ Before contributing, read [CONTRIBUTING.md](CONTRIBUTING.md) for the git workflo
   - How models are served (hosted API or a model server on GPU nodes)
   - Slurm job script template
 
-Day-to-day details are in [CONTRIBUTING.md](CONTRIBUTING.md#2-working-on-delta).
