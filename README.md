@@ -56,7 +56,7 @@ python main.py run --config config_full_passive.toml
 python main.py run --config config_full_adaptive.toml
 ```
 
-### 6. Milestone Review & Guidance
+### 6. Milestone Review and the Guidance
 
 ```bash
 python milestone_review.py --run outputs/api_pilot
