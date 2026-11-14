@@ -1,0 +1,27 @@
+name: Transcript replay
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'jsonschema>=4,<5'
+      - name: Compare transcript conditions
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          PYTHONPATH: code
+        run: |
+          python scripts/replay.py scripts/adam_pilot_dialogue.html replay-results/evidence --policy evidence_required
+          python scripts/replay.py scripts/adam_pilot_dialogue.html replay-results/forced --policy forced_prediction
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: transcript-replay-results
+          path: replay-results/
