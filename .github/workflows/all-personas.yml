@@ -1,0 +1,32 @@
+name: All personas report
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'jsonschema>=4,<5'
+      - run: python scripts/run_all_personas.py batch-results --validate-only
+        env:
+          PYTHONPATH: code
+      - run: python -u scripts/run_all_personas.py batch-results
+        env:
+          PYTHONPATH: code
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: all-personas-report
+          path: batch-results/visual_report.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: all-personas-raw-results
+          path: batch-results/persona_*/
