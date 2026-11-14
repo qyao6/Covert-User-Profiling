@@ -8,8 +8,11 @@ __pycache__/
 .ipynb_checkpoints/
 notebooks/scratch/
 
-# Secrets
+# Secrets (copy .env_template to .env)
 .env
 
 # Raw experiment outputs (they belong on /work/hdd on Delta; see CONTRIBUTING "Sharing experiment results")
 outputs/
+
+# Packaging
+*.egg-info/

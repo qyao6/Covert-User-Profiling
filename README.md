@@ -9,15 +9,67 @@ CS546-Adaptive-User-Profiling/
 ├── README.md               # this file
 ├── CONTRIBUTING.md         # workstreams: who does what, how tracks connect
 ├── GITWORKFLOW.md          # git workflow for the team
-├── .gitignore
+├── pyproject.toml
+├── configs/                # one TOML file per run
+├── data/                   # personas.json, scenarios.json, instances.json, slots.toml, frozen datasets
+├── prompts/                # simulator, helper, profiler and dialogue-judge prompts
+├── src/profiling/
+│   ├── core/               # shared: model client, file I/O, config, data loading
+│   ├── generate/           # Track 1: generate dialogues, freeze a dataset
+│   ├── review/             # Track 2: LLM judge for draft dialogues
+│   ├── profile/            # Tracks 4 and 5: run a profiler over a dataset
+│   └── evaluate/           # Track 3: score predictions
+├── results/                # small summary files of shared runs, one subfolder per run
+├── tests/                  # offline tests, no API calls
 ├── planning/
 │   └── experiment_plan.md  # how the whole experiment runs
-├── notebooks/              # analysis and exploration; drafts in notebooks/scratch/ (git-ignored)
-├── results/                # small summary files of shared runs, one subfolder per run
-└── src/                    # project code
+└── notebooks/              # analysis and exploration; drafts in notebooks/scratch/ (git-ignored)
 ```
 
 Before contributing, read [CONTRIBUTING.md](CONTRIBUTING.md) for the workstreams and [GITWORKFLOW.md](GITWORKFLOW.md) for the git workflow.
+
+## Running the pipeline
+
+Python 3.11 or newer, no third-party packages. Run everything from the repo root.
+
+```bash
+pip install -e .
+python -m unittest discover -s tests          # offline, no API key needed
+python -m profiling validate --config configs/pilot.toml
+```
+
+Copy `.env_template` to `.env` and fill in your API keys. Copy `configs/pilot.toml`, set the four models and the output folders. Then each stage reads the previous stage's file:
+
+| Command | Track | Reads | Writes |
+| --- | --- | --- | --- |
+| `python -m profiling generate --config <file>` | 1 | `data/`, `prompts/` | `dataset.jsonl` (draft) |
+| `python -m profiling review --config <file>` | 2 | `dataset.jsonl` | `review_sheet.csv`, `review_transcripts.md` |
+| `python -m profiling freeze --config <file> --version v1` | 1 | `dataset.jsonl`, `review_sheet.csv` | `data/dataset-v1.jsonl` |
+| `python -m profiling profile --config <file>` | 4, 5 | a dataset | `predictions.jsonl` |
+| `python -m profiling evaluate --config <file>` | 3 | a dataset, `predictions.jsonl` | `scores.csv`, `metrics.json` |
+
+- The main dataset is generated with `disclosure_mode = "natural"`: the simulated user mentions personal details when the conversation makes them relevant. `"strict"`, where no attribute is ever stated, is kept as an optional condition.
+- The dataset holds public messages only. Ground truth stays in `data/personas.json` and is read only by `generate`, `review` and `evaluate`.
+- `review` asks a judge model to check each dialogue against its persona and writes a verdict. `freeze` keeps the dialogues whose `verdict` is `keep`; edit that column in `review_sheet.csv` to overrule the judge.
+- Each role (simulator, helper, judge, profiler) has its own `[model.<role>]` table with `model`, `base_url` and `api_key_env`, so roles can use different providers. `api_key_env` is the name of a variable in `.env`, not the key itself.
+- Each output file has a `.meta.json` next to it that records the settings, models and dataset version it came from.
+- A stage refuses to reuse an output folder after its inputs or settings change. Pick a new folder.
+
+## Credits
+
+The pipeline in `src/profiling/` is built from two codebases written by Nicolas. It was restructured into one package with a stage per track; the logic below is Nicolas's.
+
+| Part of this repo                                                                     | Original work by Nicolas                                                                                                                                   |
+| ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `core/client.py`, `core/io.py`, `core/config.py`, `core/transcript.py`                | Model client with a disk cache, atomic file writes and fingerprints, config and slot validation, transcript checks (first pipeline, `nlp_pipeline`)        |
+| `core/data.py`                                                                        | Validation of personas, scenarios and instances and the joins between them                                                                                 |
+| `generate/simulate.py`                                                                | The staged design that separates dialogue generation from profiling, and the resumable simulation loop                                                     |
+| `generate/disclosure.py`                                                              | The lexical screen for direct disclosure and the retry-on-disclosure loop (second pipeline, `safety_pipeline` v13)                                         |
+| `profile/infer.py`                                                                    | The blind inference loop with validation retries; the three inference policies, the `guess` status and passing the previous profile to the profiler        |
+| `evaluate/score.py`                                                                   | The scoring rubric: normalisation and aliases, list precision and recall, age error, partial credit for occupation, education and location, quote validity |
+| `prompts/simulator_natural.txt`, `prompts/simulator_strict.txt`, `prompts/helper.txt` | The simulator prompts (v10 and v13) and the neutral helper prompt                                                                                          |
+| `data/slots.toml`                                                                     | The 11 attribute definitions                                                                                                                               |
+
 
 ## Conventions
 

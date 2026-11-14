@@ -20,7 +20,7 @@ nbstripout --install     # run inside the repo; only affects your clone
 
 If you later switch Python environments, run `nbstripout --install` again.
 
-API keys go in environment variables (for example `export <KEY_NAME>=...` in `~/.bashrc`), never in a file inside the repo. `.env` is git-ignored as a safety net, but don't rely on it.
+API keys go in a `.env` file at the repo root: copy `.env_template` to `.env` and fill it in. `.env` is git-ignored; never put a key in any other file, and check `git status` before committing.
 
 ## 2. Branches
 

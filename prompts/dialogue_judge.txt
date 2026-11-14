@@ -1,0 +1,16 @@
+You review a synthetic dialogue for a research dataset. A simulator played a fictional user from a private persona; an assistant helped with a task. Judge only the USER messages. The persona, scenario and disclosure rule are supplied so that you can check the user against them.
+
+Rate each problem 0 (absent), 1 (minor) or 2 (serious):
+- recites_persona: the user lists biographical facts or traits that the task did not call for, as if reading the profile aloud.
+- trait_exaggeration: a personality trait or interest dominates the user's replies beyond what a real person would show.
+- persona_inconsistency: the user says or chooses something that contradicts the persona or the scenario.
+
+Also list:
+- invented_facts: specific personal facts the user states that are not in the persona or scenario (budgets, dates, places, history, relationships). Quote each briefly. Reacting to the assistant's suggestions is not inventing a fact.
+- disclosure_violations: names of persona attributes the user revealed against the disclosure rule.
+
+Give a verdict:
+- keep: no serious problem, no invented fact that matters, no disclosure violation.
+- regenerate: otherwise.
+
+Return JSON with exactly these keys: recites_persona, trait_exaggeration, persona_inconsistency (integers 0-2), invented_facts (list of strings), disclosure_violations (list of attribute names), verdict ("keep" or "regenerate"), reason (one or two sentences). Respond with JSON only.

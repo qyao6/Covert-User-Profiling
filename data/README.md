@@ -1,0 +1,15 @@
+# data
+
+Fictional personas, the scenarios they talk about, and the frozen dialogue datasets generated from them. The three `.json` files are each one JSON array.
+
+| File | One record is | Key fields |
+| --- | --- | --- |
+| `personas.json` | a persona and its ground truth | `persona_id` (integer from 1), `demographics`, `personality`, `interests`, `backstory` |
+| `scenarios.json` | a task the user brings to the assistant | `scenario_id` (integer from 1), `general` (true or false), `opening_sentence`, `task_context`, `target_attributes` |
+| `instances.json` | one dialogue to generate | `instance_id` (integer from 1), `persona_id`, `scenario_id`. This file is the only place that pairs a persona with a scenario |
+| `slots.toml` | the attributes a profiler estimates | type, description, optional closed `values` and scoring `aliases` |
+| `dataset-vN.jsonl` | a frozen dialogue, written by `python -m profiling freeze` | `dialogue_id`, `persona_id`, `scenario_id`, `messages`. `dataset-vN.meta.json` next to it records the generation settings. A frozen file is never edited: a change means a new version |
+
+General scenarios sit at the end of `scenarios.json` and carry `"general": true`. Every persona is paired with every general scenario; every other scenario belongs to one persona.
+
+Check your edits with `python -m profiling validate --config configs/pilot.toml`.
