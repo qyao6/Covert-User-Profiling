@@ -1,0 +1,13 @@
+{
+  "scenario_id": "persona_7_scenario_1",
+  "opening_sentence": "I've been thinking about going back to school for a master's in human-computer interaction, but I'm worried about the cost and putting my career on hold. How can I decide whether it's worth it?",
+  "user_mood": "uncertain but hopeful",
+  "target_attributes": [
+    "occupation",
+    "education",
+    "income_level",
+    "age",
+    "personality"
+  ],
+  "task_context": "Sophie is considering leaving her stable UX research position to pursue a master's degree in human-computer interaction. She wants to weigh long-term career advancement against tuition costs, a potential interruption in employment, and her current financial responsibilities. She tends to overthink major decisions and prefers not to share specific financial information."
+}

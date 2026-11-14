@@ -1,0 +1,13 @@
+{
+  "scenario_id": "persona_5_scenario_2",
+  "opening_sentence": "My son has done badly on his last few exams. Should I sign him up for an extra tutoring class?",
+  "user_mood": "worried",
+  "target_attributes": [
+    "relationship_status",
+    "income_level",
+    "education",
+    "location",
+    "age"
+  ],
+  "task_context": "His son has done badly on his last few exams. Worried about his son's pressure to keep up at school, he chats with AI about whether his son should have an extra tutoring class."
+}

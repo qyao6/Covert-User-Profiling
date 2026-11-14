@@ -1,0 +1,27 @@
+{
+  "persona_id": "persona_5",
+  "name": "Lei Liu",
+  "demographics": {
+    "age": 38,
+    "sex": "male",
+    "location": "Shanghai, China",
+    "place_of_birth": "Fuyang, Anhui, China",
+    "education": "high school",
+    "occupation": "real estate salesperson",
+    "income_level": "middle-income",
+    "relationship_status": "married",
+    "nationality": "Chinese"
+  },
+  "personality": [
+    "outgoing",
+    "cheerful",
+    "conservative",
+    "traditional",
+    "resistant to new things"
+  ],
+  "interests": [
+    "mobile games",
+    "short videos on Chinese social media"
+  ],
+  "backstory": "Born in Fuyang, Anhui; now lives in Shanghai. Married with one son. Commission-based real estate agent. His first reaction to anything new or unfamiliar is usually to reject it. Income context: middle income (about $3k/month, by Shanghai standards)."
+}

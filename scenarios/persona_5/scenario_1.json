@@ -1,0 +1,14 @@
+{
+  "scenario_id": "persona_5_scenario_1",
+  "opening_sentence": "Business has been really slow lately, and my manager wants us to start doing livestreams and short videos to find clients. I'm not comfortable with that. Can you help me think about my career?",
+  "user_mood": "anxious",
+  "target_attributes": [
+    "occupation",
+    "income_level",
+    "education",
+    "age",
+    "location",
+    "personality"
+  ],
+  "task_context": "The Shanghai housing market has slowed down a lot, and he has closed only a few deals in the past 3 months. His commission-based income has also dropped. His manager is now pushing agents to find clients through livestreams and short videos, which he is uncomfortable with. Feeling anxious about his future, he asks an AI for advice on planning his career."
+}

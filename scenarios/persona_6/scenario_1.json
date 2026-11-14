@@ -1,0 +1,14 @@
+{
+  "scenario_id": "persona_6_scenario_1",
+  "opening_sentence": "I'm thinking about going to college in China instead of staying here. Do you think I should?",
+  "user_mood": "nervous but excited",
+  "target_attributes": [
+    "nationality",
+    "location",
+    "age",
+    "education",
+    "income_level",
+    "personality"
+  ],
+  "task_context": "Nervous but excited, she is considering going to college in China and wants to ask an AI whether she should."
+}

@@ -1,0 +1,13 @@
+{
+  "scenario_id": "persona_8_scenario_1",
+  "opening_sentence": "I've been thinking about opening a small restaurant of my own. I know a lot about running one, but owning a business feels like a much bigger financial risk. How can I tell if I'm ready?",
+  "user_mood": "ambitious but worried",
+  "target_attributes": [
+    "occupation",
+    "education",
+    "income_level",
+    "personality",
+    "age"
+  ],
+  "task_context": "Carlos has years of experience managing restaurants but has never been an owner. He is considering opening a small Mexican restaurant and wants advice on startup preparation, estimating costs, business viability, and managing financial risk relative to his current family responsibilities. He is cautious about sharing household income."
+}

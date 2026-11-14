@@ -1,0 +1,11 @@
+{
+  "scenario_id": "persona_3_scenario_2",
+  "opening_sentence": "I'm considering moving out of my shared apartment because I really need a quieter place, but I'm worried about paying more rent. How can I figure out whether moving is worth it?",
+  "user_mood": "Frustrated and uncertain",
+  "target_attributes": [
+    "location",
+    "income_level",
+    "relationship_status"
+  ],
+  "task_context": "Nadia is frustrated by incompatible schedules and noise from her roommate, values independence and personal space, and wants to compare studio options and total housing costs without sharing an exact salary."
+}

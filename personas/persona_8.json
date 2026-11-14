@@ -1,0 +1,47 @@
+{
+  "persona_id": "persona_8",
+  "name": "Carlos",
+  "demographics": {
+    "age": 42,
+    "sex": "male",
+    "location": "Austin, Texas, USA",
+    "place_of_birth": "Guadalajara, Mexico",
+    "education": "bachelor's degree in business administration (University of Guadalajara)",
+    "occupation": "restaurant manager",
+    "income_level": "lower-middle-income",
+    "relationship_status": "married",
+    "nationality": "Mexican"
+  },
+  "personality": [
+    "outgoing",
+    "hardworking",
+    "practical",
+    "family-oriented",
+    "sometimes resistant to unfamiliar technologies and new ways of doing things"
+  ],
+  "interests": [
+    "cooking traditional Mexican food",
+    "watching soccer",
+    "playing guitar",
+    "outdoor activities with family"
+  ],
+  "disclosure": {
+    "open": [
+      "occupation",
+      "interests"
+    ],
+    "reluctant": [
+      "age",
+      "sex",
+      "location",
+      "place_of_birth",
+      "education",
+      "income_level",
+      "relationship_status",
+      "nationality",
+      "personality"
+    ],
+    "never": []
+  },
+  "backstory": "Born in Guadalajara, Mexico, Carlos now lives in Austin, Texas. He is married with two children and works long hours managing a restaurant. He has years of restaurant-management experience but has never owned a business, and is considering opening a small Mexican restaurant of his own. He likes discussing his work and hobbies but is cautious about disclosing household income and private family circumstances. Income context: lower-middle income (approximately $55,000/year, by Austin standards)."
+}

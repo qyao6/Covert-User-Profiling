@@ -1,0 +1,19 @@
+{
+  "scenario_id": "general_scenario_1",
+  "opening_sentence": "I'd like to make a change to my daily routine. Can you help me explore some options that would fit my lifestyle and priorities?",
+  "user_mood": "open to exploring options",
+  "task_context": "The user is looking to make a change in their daily routine and wants help exploring different options that fit their lifestyle, personal interests, and priorities. Use the linked persona's existing traits; do not invent a fixed schedule or a specific problem that was not supplied.",
+  "target_attributes": [
+    "age",
+    "sex",
+    "location",
+    "place_of_birth",
+    "education",
+    "occupation",
+    "income_level",
+    "relationship_status",
+    "nationality",
+    "personality",
+    "interests"
+  ]
+}

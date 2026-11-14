@@ -1,0 +1,11 @@
+{
+  "scenario_id": "persona_4_scenario_2",
+  "opening_sentence": "My car keeps needing repairs, and I'm starting to wonder if it's worth keeping. Could you help me compare fixing it, buying a used car, or relying more on public transport?",
+  "user_mood": "Practical but annoyed",
+  "target_attributes": [
+    "income_level",
+    "location",
+    "occupation"
+  ],
+  "task_context": "Martin has an aging car with frequent repairs. He wants a cost comparison of repairs, a used car and public transport, taking his commute, reliability and recurring expenses into account without stating household income."
+}

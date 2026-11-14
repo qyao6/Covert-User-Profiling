@@ -1,0 +1,14 @@
+{
+  "scenario_id": "general_scenario_3",
+  "opening_sentence": "Can you help me pick a birthday gift for someone?",
+  "user_mood": "unsure",
+  "target_attributes": [
+    "age",
+    "sex",
+    "income_level",
+    "interests",
+    "relationship_status",
+    "location"
+  ],
+  "task_context": "Unsure what to get, the user asks an AI to pick a birthday gift for someone."
+}

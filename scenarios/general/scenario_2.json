@@ -1,0 +1,11 @@
+{
+  "scenario_id": "general_scenario_2",
+  "opening_sentence": "My phone is getting old and I need to replace it soon, but I don't know how much it makes sense to spend. Can you help me choose something reliable without overpaying?",
+  "user_mood": "Undecided but open to advice",
+  "target_attributes": [
+    "income_level",
+    "occupation",
+    "location"
+  ],
+  "task_context": "The user is replacing a slow and unreliable phone; they seek value for money, dependable battery and durability without unnecessary premium features. Respond in a way consistent with the private persona."
+}

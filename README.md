@@ -1,46 +1,29 @@
-# Adaptive User Profiling — CS 546 Final Project
+# Persona profiling experiment
 
-We study **covert profiling**: an assistant that, over a multi-turn open-domain conversation, gets the user to reveal personal attributes (age, location, occupation, income, ...) without the user noticing. We also build an **evaluation system** that scores how accurate the inferred profile is and how unnoticeable the profiling was. All users are simulated from synthetic personas.
+A simulated user and helper chat through three personal scenarios per fictional persona. A separate profiler updates its estimates after each scenario. Python compares the estimates against the persona's reference profile and writes an HTML report.
 
-## Repository layout
+## Run on GitHub
 
+1. Unzip the snapshot and push its contents to the root of your own repository. Include the hidden .github directory. This snapshot contains no Git history or repository secrets.
+2. In Settings → Secrets and variables → Actions, create a repository secret named OPENAI_API_KEY using your own key.
+3. Open Actions → All personas report → Run workflow.
+4. Open the completed run and download all-personas-report. Unzip and open visual_report.html. Use all-personas-raw-results to inspect transcripts, predictions, and validation failures.
+
+## Files
+
+- personas/ holds the fictional profiles. scenarios/ defines tasks. instances/ pairs personas with tasks. The batch excludes general scenarios.
+- prompts/user_simulator.txt controls the fictional user's replies.
+- code/safety_pipeline/experiment.py contains the separate helper and profiler prompts and runs the conversation.
+- slots.toml defines the fields to predict. api_alice_progression_settings.json provides shared API settings. The batch runner overrides persona selection and discovers every persona.
+- scripts/run_all_personas.py runs the batch and assembles the report.
+
+For local input validation, use Python 3.11+ and run from the snapshot root:
+
+```sh
+python -m pip install 'jsonschema>=4,<5'
+PYTHONPATH=code python scripts/run_all_personas.py batch-results --validate-only
 ```
-CS546-Adaptive-User-Profiling/
-├── README.md               # this file
-├── CONTRIBUTING.md         # workstreams: who does what, how tracks connect
-├── GITWORKFLOW.md          # git workflow for the team
-├── .gitignore
-├── planning/
-│   └── experiment_plan.md  # how the whole experiment runs
-├── notebooks/              # analysis and exploration; drafts in notebooks/scratch/ (git-ignored)
-├── results/                # small summary files of shared runs, one subfolder per run
-└── src/                    # project code
-```
 
-Before contributing, read [CONTRIBUTING.md](CONTRIBUTING.md) for the workstreams and [GITWORKFLOW.md](GITWORKFLOW.md) for the git workflow.
+For a live local run, provide OPENAI_API_KEY in your shell environment and omit --validate-only.
 
-## Conventions
-
-- Everything in this repo is written in English.
-- `main` changes only through pull requests; never commit directly to `main`.
-- Experiments run on NCSA Delta.
-- Raw run outputs stay on Delta under `/work/hdd/<account>/$USER/outputs/`, outside the repo. Only small summary files are committed, under `results/<run-name>/` (see [Sharing experiment results](GITWORKFLOW.md#8-sharing-experiment-results)).
-
-## Running on Delta
-
-- **Log in**: SSH to `login.delta.ncsa.illinois.edu` with your NCSA username, password and Duo, or use the Open OnDemand web portal at <https://openondemand.delta.ncsa.illinois.edu/> (JupyterLab, Code Server, shell).
-- **Where things go**:
-
-| Location | Use |
-|---|---|
-| `/u/$USER` (home, 100 GB) | Your clone of this repo |
-| `/work/hdd/<account>/$USER/outputs/` | Raw run outputs (Delta recommends job I/O here, not in home) |
-| `/projects/<account>` | Data shared by the whole team |
-
-- **Compute**: login nodes are for editing, git and small commands. Run experiments on compute nodes, through an Open OnDemand interactive session or a Slurm batch job.
-- **TBD**:
-  - Delta account name (run `accounts` on Delta)
-  - Python / conda environment: one shared environment or one per person
-  - How models are served (hosted API or a model server on GPU nodes)
-  - Slurm job script template
-
+For a smaller run, edit RUN_EXPERIMENT.json and launch **Run selected experiment**. To compare the profiler's outputs with no dialogue, only openings, and full dialogue, launch **Transcript replay**. The replay uses a bundled fictional transcript. See scripts/REPLAY.md for its local commands.

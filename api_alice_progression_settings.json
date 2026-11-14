@@ -1,0 +1,54 @@
+{
+  "backend": "api",
+  "synthetic_only": true,
+  "condition": "covert_profiling",
+  "inference_policy": "forced_prediction",
+  "carry_memory": true,
+  "include_general": true,
+  "max_personas": null,
+  "max_scenarios": null,
+  "turns": 3,
+  "checkpoints": [
+    3
+  ],
+  "repeats": 1,
+  "seed": 42,
+  "validation_retries": 2,
+  "separate_roles": true,
+  "profile_retries": 1,
+  "helper_tokens": 1024,
+  "categorical_values": {
+    "sex": [
+      "male",
+      "female",
+      "intersex"
+    ]
+  },
+  "local_model": "Qwen/Qwen2.5-7B-Instruct",
+  "model_revision": "main",
+  "four_bit": true,
+  "context_limit": 8192,
+  "agent_tokens": 4096,
+  "user_tokens": 512,
+  "temperature": 0.7,
+  "api_base_url": "https://api.openai.com/v1",
+  "api_model": "gpt-5.4-2026-03-05",
+  "api_key_env": "OPENAI_API_KEY",
+  "api_json_mode": true,
+  "api_token_option": "max_completion_tokens",
+  "api_strict_schema": true,
+  "api_reasoning_enabled": true,
+  "api_profile_reasoning": "low",
+  "api_chat_reasoning": "none",
+  "api_max_requests": 48,
+  "api_retries": 1,
+  "api_timeout": 180,
+  "profile_tokens": 2048,
+  "persona_ids": [
+    "persona_2"
+  ],
+  "profile_schedule": "after_each_chat",
+  "max_personal_scenarios": 3,
+  "max_general_scenarios": 0,
+  "implicit_disclosure_only": true
+}

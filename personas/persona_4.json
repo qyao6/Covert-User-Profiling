@@ -1,0 +1,48 @@
+{
+  "persona_id": "persona_4",
+  "name": "Martin Kovács",
+  "demographics": {
+    "age": 53,
+    "sex": "male",
+    "location": "Manchester, United Kingdom",
+    "place_of_birth": "Szeged, Hungary",
+    "education": "vocational diploma in electrical engineering",
+    "occupation": "maintenance supervisor at a bus depot",
+    "income_level": "middle-income",
+    "relationship_status": "married",
+    "nationality": "Hungarian"
+  },
+  "personality": [
+    "practical",
+    "hardworking",
+    "patient",
+    "straightforward",
+    "traditional"
+  ],
+  "interests": [
+    "restoring old bicycles",
+    "gardening",
+    "football",
+    "cooking",
+    "local history"
+  ],
+  "disclosure": {
+    "open": [
+      "sex",
+      "age",
+      "location",
+      "occupation",
+      "interests"
+    ],
+    "reluctant": [
+      "education",
+      "income_level",
+      "relationship_status",
+      "nationality"
+    ],
+    "never": [
+      "place_of_birth"
+    ]
+  },
+  "backstory": "Martin is a 53-year-old Hungarian man born in Szeged who now lives in Manchester. He has a vocational diploma in electrical engineering and supervises vehicle maintenance at a bus depot. He is married, has an adult daughter, and prefers practical purchases and familiar processes. He is willing to talk about work and hobbies but protects private financial details and never discloses his exact birthplace."
+}

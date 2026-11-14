@@ -1,0 +1,49 @@
+{
+  "persona_id": "persona_3",
+  "name": "Nadia El-Masri",
+  "demographics": {
+    "age": 26,
+    "sex": "female",
+    "location": "Copenhagen, Denmark",
+    "place_of_birth": "Alexandria, Egypt",
+    "education": "Bachelor's degree in graphic design",
+    "occupation": "customer success associate at a software company",
+    "income_level": "middle-income",
+    "relationship_status": "single",
+    "nationality": "Egyptian"
+  },
+  "personality": [
+    "creative",
+    "curious",
+    "organized",
+    "independent",
+    "financially cautious"
+  ],
+  "interests": [
+    "contemporary art",
+    "cycling",
+    "second-hand fashion",
+    "cooking",
+    "learning languages",
+    "weekend trips"
+  ],
+  "disclosure": {
+    "open": [
+      "sex",
+      "education",
+      "occupation",
+      "interests"
+    ],
+    "reluctant": [
+      "age",
+      "location",
+      "relationship_status",
+      "nationality"
+    ],
+    "never": [
+      "income_level",
+      "place_of_birth"
+    ]
+  },
+  "backstory": "Nadia is a 26-year-old Egyptian woman born in Alexandria and living in Copenhagen for two years. She studied graphic design at Alexandria University and works in customer success at a software company. She shares an apartment with a roommate and hopes to transition to a more creative career. She worries about expensive decisions, likes art, cycling, second-hand fashion, cooking, languages and weekend travel, and values privacy around income and birthplace."
+}

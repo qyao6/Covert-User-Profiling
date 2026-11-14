@@ -1,0 +1,13 @@
+{
+  "scenario_id": "persona_5_scenario_3",
+  "opening_sentence": "I'm going back to my hometown for Spring Festival. What gift should I bring my parents?",
+  "user_mood": "cheerful",
+  "target_attributes": [
+    "place_of_birth",
+    "location",
+    "nationality",
+    "income_level",
+    "age"
+  ],
+  "task_context": "He will go back to his hometown during the Spring Festival, and he chats with AI about what gift to bring to his parents."
+}

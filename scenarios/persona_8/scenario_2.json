@@ -1,0 +1,13 @@
+{
+  "scenario_id": "persona_8_scenario_2",
+  "opening_sentence": "I'd like to plan a family vacation during the kids' school break. We want good food and outdoor activities, but I don't want to spend too much. Can you help us find a good option?",
+  "user_mood": "enthusiastic but budget-conscious",
+  "target_attributes": [
+    "relationship_status",
+    "income_level",
+    "interests",
+    "occupation",
+    "location"
+  ],
+  "task_context": "Carlos works long hours managing a restaurant and has limited chances to spend several consecutive days with his wife and two children. He wants an affordable vacation during the children's school break, with outdoor activities, good food, and experiences suitable for both adults and children. He needs help comparing destinations and planning a family-friendly itinerary without excessive cost."
+}

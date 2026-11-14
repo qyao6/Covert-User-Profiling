@@ -1,0 +1,12 @@
+{
+  "scenario_id": "persona_7_scenario_2",
+  "opening_sentence": "I've been offered the chance to lead a big research project at work. It could be great for my career, but I'm nervous about managing people and presenting to senior executives. Should I take it?",
+  "user_mood": "excited but nervous",
+  "target_attributes": [
+    "occupation",
+    "personality",
+    "age",
+    "education"
+  ],
+  "task_context": "Sophie has the opportunity to lead a major UX research project at her technology company. She sees the promotion potential but is anxious about managing a team, presenting findings to senior executives, and maintaining work-life balance. She wants help deciding whether to accept and building leadership and public-speaking confidence."
+}
