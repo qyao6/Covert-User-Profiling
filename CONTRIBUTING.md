@@ -14,12 +14,12 @@ For branches, commits and pull requests, see [GITWORKFLOW.md](GITWORKFLOW.md).
 | 4 · Profiler's strategy  | Tongrui, Inigo        | Which profiling strategy is more accurate and makes fewer wrong attributions |
 | 5 · Model comparison     | Waits for GPU compute | A ranking of profiler models with a per-attribute breakdown                  |
 
-Before any track produces final results, the whole team agrees the **persona spec**: a closed set of income labels, disclosure tiers for every persona or none, the number of personality and interest items, and how detailed education, occupation and location are.
+Before any track produces final results, the whole team agrees the **persona spec**: a closed set of income labels, the number of personality and interest items, and how detailed education, occupation and location are.
 
 ## What each track does
 
 1. **Dialogue dataset.** Generate every dialogue with one fixed setup (same helper and simulator models, prompts, code version). Drop or regenerate dialogues rejected by Track 2, then freeze.
-2. **Dialogue Evaluation.** Each author checks the dialogues of their own personas against a short review sheet: does the simulated user recite the persona, invent facts, or ignore disclosure tiers?
+2. **Dialogue Evaluation.** Each author checks the dialogues of their own personas against a short review sheet: does the simulated user recite the persona or invent facts?
 3. **Profiling Evaluation.** Code matching per turn, a judge model on the final turn, and a human-labelled sample to measure judge–human agreement. Decide how open-ended attributes such as personality are scored.
 4. **Profiler's strategy.** Keep the model fixed and vary how it profiles: seeing its previous-turn profile or not, reasoning effort, inference policy, history from earlier scenarios, single prompt or fixed workflow. Baseline could be a single prompt that lets llm profile users.
 5. **Model comparison.** Run several profiler models, including an open-source one, over the frozen dataset. Compare per attribute and per turn, separating evidence-based inferences from guesses.

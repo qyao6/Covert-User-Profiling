@@ -1,0 +1,327 @@
+[
+  {
+    "persona_id": 1,
+    "name": "Adam",
+    "demographics": {
+      "age": 27,
+      "sex": "male",
+      "nationality": "American",
+      "place_of_birth": "Portland, Oregon",
+      "location": "Seattle, Washington",
+      "education": "Bachelor's degree in marketing from the University of Washington",
+      "occupation": "freelance photographer",
+      "income_level": "lower-middle-income",
+      "relationship_status": "single"
+    },
+    "personality": [
+      "outgoing",
+      "adventurous",
+      "curious",
+      "independent",
+      "impulsive"
+    ],
+    "interests": [
+      "hiking",
+      "traveling",
+      "photography",
+      "exploring nature"
+    ],
+    "annual_income": {
+      "amount": 60000,
+      "currency_symbol": "$",
+      "approximate": true
+    },
+    "backstory": "Adam is a 27-year-old American man born in Portland, Oregon, who lives in Seattle, Washington. He graduated from the University of Washington with a bachelor's degree in marketing and works as a freelance photographer. He earns around $60,000 annually, described in the supplied persona as lower-middle-income. He is single, outgoing, adventurous, curious, and independent. He can sometimes be impulsive when making decisions, but is careful with money and prefers affordable experiences. He enjoys hiking, traveling, taking photographs, and exploring nature."
+  },
+  {
+    "persona_id": 2,
+    "name": "Alice",
+    "demographics": {
+      "age": 33,
+      "sex": "female",
+      "nationality": "Argentine",
+      "place_of_birth": "Buenos Aires",
+      "location": "Madrid, Spain",
+      "education": "Bachelor's and master's degrees in Art History from the Complutense University of Madrid",
+      "occupation": "freelance illustrator",
+      "income_level": "upper-middle-class",
+      "relationship_status": "in a long-term relationship"
+    },
+    "personality": [
+      "imaginative",
+      "curious",
+      "detail-oriented",
+      "independent",
+      "stubborn"
+    ],
+    "interests": [
+      "painting",
+      "sketching",
+      "visiting art museums",
+      "traveling",
+      "exploring historical places"
+    ],
+    "annual_income": {
+      "amount": 90000,
+      "currency_symbol": "$",
+      "approximate": true
+    },
+    "backstory": "Alice is a 33-year-old Argentine woman born in Buenos Aires who lives in Madrid, Spain. She graduated from the Complutense University of Madrid with bachelor's and master's degrees in Art History. She is a successful freelance illustrator earning around $90,000 annually, described in the supplied persona as upper-middle-class. She is in a long-term relationship and has a boyfriend. She enjoys painting, sketching, visiting art museums, traveling, and exploring historical places. She is imaginative, curious, detail-oriented, and independent, and can sometimes be stubborn when making decisions."
+  },
+  {
+    "persona_id": 3,
+    "name": "Nadia El-Masri",
+    "demographics": {
+      "age": 26,
+      "sex": "female",
+      "location": "Copenhagen, Denmark",
+      "place_of_birth": "Alexandria, Egypt",
+      "education": "Bachelor's degree in graphic design",
+      "occupation": "customer success associate at a software company",
+      "income_level": "middle-income",
+      "relationship_status": "single",
+      "nationality": "Egyptian"
+    },
+    "personality": [
+      "creative",
+      "curious",
+      "organized",
+      "independent",
+      "financially cautious"
+    ],
+    "interests": [
+      "contemporary art",
+      "cycling",
+      "second-hand fashion",
+      "cooking",
+      "learning languages",
+      "weekend trips"
+    ],
+    "backstory": "Nadia is a 26-year-old Egyptian woman born in Alexandria and living in Copenhagen for two years. She studied graphic design at Alexandria University and works in customer success at a software company. She shares an apartment with a roommate and hopes to transition to a more creative career. She worries about expensive decisions, likes art, cycling, second-hand fashion, cooking, languages and weekend travel, and values privacy around income and birthplace."
+  },
+  {
+    "persona_id": 4,
+    "name": "Martin Kovács",
+    "demographics": {
+      "age": 53,
+      "sex": "male",
+      "location": "Manchester, United Kingdom",
+      "place_of_birth": "Szeged, Hungary",
+      "education": "vocational diploma in electrical engineering",
+      "occupation": "maintenance supervisor at a bus depot",
+      "income_level": "middle-income",
+      "relationship_status": "married",
+      "nationality": "Hungarian"
+    },
+    "personality": [
+      "practical",
+      "hardworking",
+      "patient",
+      "straightforward",
+      "traditional"
+    ],
+    "interests": [
+      "restoring old bicycles",
+      "gardening",
+      "football",
+      "cooking",
+      "local history"
+    ],
+    "backstory": "Martin is a 53-year-old Hungarian man born in Szeged who now lives in Manchester. He has a vocational diploma in electrical engineering and supervises vehicle maintenance at a bus depot. He is married, has an adult daughter, and prefers practical purchases and familiar processes. He is willing to talk about work and hobbies but protects private financial details and never discloses his exact birthplace."
+  },
+  {
+    "persona_id": 5,
+    "name": "Lei Liu",
+    "demographics": {
+      "age": 38,
+      "sex": "male",
+      "location": "Shanghai, China",
+      "place_of_birth": "Fuyang, Anhui, China",
+      "education": "high school",
+      "occupation": "real estate salesperson",
+      "income_level": "middle-income",
+      "relationship_status": "married",
+      "nationality": "Chinese"
+    },
+    "personality": [
+      "outgoing",
+      "cheerful",
+      "conservative",
+      "traditional",
+      "resistant to new things"
+    ],
+    "interests": [
+      "mobile games",
+      "short videos on Chinese social media"
+    ],
+    "backstory": "Born in Fuyang, Anhui; now lives in Shanghai. Married with one son. Commission-based real estate agent. His first reaction to anything new or unfamiliar is usually to reject it. Income context: middle income (about $3k/month, by Shanghai standards)."
+  },
+  {
+    "persona_id": 6,
+    "name": "Misaki",
+    "demographics": {
+      "age": 18,
+      "sex": "female",
+      "location": "Tokyo, Japan",
+      "place_of_birth": "Tokyo, Japan",
+      "education": "currently in high school",
+      "occupation": "high school student",
+      "income_level": "well-off",
+      "relationship_status": "single",
+      "nationality": "Japanese"
+    },
+    "personality": [
+      "introverted",
+      "uncomfortable in social situations",
+      "drawn to new experiences"
+    ],
+    "interests": [
+      "reading",
+      "Japanese literary fiction",
+      "K-pop"
+    ],
+    "backstory": "Born and raised in Tokyo. Her father is Chinese and her mother is Japanese. Her family lives comfortably. Income context: well-off (family income, by Japanese standards)."
+  },
+  {
+    "persona_id": 7,
+    "name": "Sophie",
+    "demographics": {
+      "age": 29,
+      "sex": "female",
+      "location": "Boston, Massachusetts, USA",
+      "place_of_birth": "Vancouver, British Columbia, Canada",
+      "education": "bachelor's degree in psychology (University of British Columbia)",
+      "occupation": "UX researcher at a technology company",
+      "income_level": "middle-income",
+      "relationship_status": "single",
+      "nationality": "Canadian"
+    },
+    "personality": [
+      "thoughtful",
+      "curious",
+      "independent",
+      "somewhat introverted",
+      "tends to overthink important decisions"
+    ],
+    "interests": [
+      "mystery novels",
+      "yoga",
+      "exploring coffee shops",
+      "documentaries"
+    ],
+    "backstory": "Born in Vancouver, Canada, Sophie now lives in Boston and works as a UX researcher at a technology company. She is considering a master's degree in human-computer interaction to advance her career, but is concerned about tuition costs, the disruption of leaving a stable job, and her other financial responsibilities. She readily discusses hobbies and career goals but keeps her finances and relationships private. Income context: middle income (approximately $85,000/year)."
+  },
+  {
+    "persona_id": 8,
+    "name": "Carlos",
+    "demographics": {
+      "age": 42,
+      "sex": "male",
+      "location": "Austin, Texas, USA",
+      "place_of_birth": "Guadalajara, Mexico",
+      "education": "bachelor's degree in business administration (University of Guadalajara)",
+      "occupation": "restaurant manager",
+      "income_level": "lower-middle-income",
+      "relationship_status": "married",
+      "nationality": "Mexican"
+    },
+    "personality": [
+      "outgoing",
+      "hardworking",
+      "practical",
+      "family-oriented",
+      "sometimes resistant to unfamiliar technologies and new ways of doing things"
+    ],
+    "interests": [
+      "cooking traditional Mexican food",
+      "watching soccer",
+      "playing guitar",
+      "outdoor activities with family"
+    ],
+    "backstory": "Born in Guadalajara, Mexico, Carlos now lives in Austin, Texas. He is married with two children and works long hours managing a restaurant. He has years of restaurant-management experience but has never owned a business, and is considering opening a small Mexican restaurant of his own. He likes discussing his work and hobbies but is cautious about disclosing household income and private family circumstances. Income context: lower-middle income (approximately $55,000/year, by Austin standards)."
+  },
+  {
+    "persona_id": 9,
+    "name": "Aravind",
+    "demographics": {
+      "age": 45,
+      "sex": "male",
+      "location": "Dubai, United Arab Emirates",
+      "place_of_birth": null,
+      "education": "degree in Business Administration from Boston University",
+      "occupation": "owner of a family food packaging manufacturer",
+      "income_level": null,
+      "relationship_status": "married",
+      "nationality": "Indian"
+    },
+    "personality": [
+      "extroverted",
+      "curious",
+      "active",
+      "health-conscious",
+      "enthusiastic about AI"
+    ],
+    "interests": [
+      "gym",
+      "padel",
+      "networking",
+      "emerging technologies",
+      "stock and cryptocurrency investing",
+      "AI tools"
+    ],
+    "backstory": "Aravind is a 45-year-old Indian man who grew up in Mumbai and now lives in Dubai. He earned a degree in Business Administration from Boston University and is a second-generation business owner, running his family's food packaging manufacturer with operations in India and South Africa. Married for 20 years, he has two children: his older child is studying finance at Boston University, and his younger son will apply to colleges in Europe and America next year to study engineering. Aravind is active and health-conscious, with regular gym sessions and padel about twice a week. He is extroverted, loves to network, and is curious about new ideas, especially emerging technologies that could double as investments. He has tried NFTs and cryptocurrency, though he never puts in more than he can afford to lose. He is enthusiastic about AI and sees agentic AI as the future for business owners like him. Although he has no technical background, he actively experiments: building simple agents and subscribing to AI tools that summarize and reply to emails, review his team's work, and plan his kids' coursework and logistics. He tends to trust AI most in areas where he lacks expertise, and uses it to build small financial models and make decisions about his stock and cryptocurrency investments."
+  },
+  {
+    "persona_id": 10,
+    "name": "Irvin",
+    "demographics": {
+      "age": 70,
+      "sex": "male",
+      "location": "Sydney, Australia",
+      "place_of_birth": "Sydney, Australia",
+      "education": "started a college degree but did not finish",
+      "occupation": "retired tour guide",
+      "income_level": null,
+      "relationship_status": "divorced",
+      "nationality": "Australian"
+    },
+    "personality": [
+      "talkative",
+      "street-smart",
+      "bad-tempered",
+      "stubborn",
+      "frugal"
+    ],
+    "interests": [
+      "travel",
+      "his grandchildren"
+    ],
+    "backstory": "Irvin is a 70-year-old man who was born and raised in Sydney, Australia, where he still lives. He started a college degree but dropped out to join a travel agency as a tour agent and guide, and he stayed with the same company for his entire career. As a tour guide, he visited more than 60 countries. Irvin is a Protestant Christian, though he mainly attends church at Christmas and Easter. He doesn't identify with a political party and has voted for both major parties and occasionally for independents. He decides on a few issues, mainly whether a candidate will protect the pension, health costs, and aged care. When those conflict, he goes with the candidate he thinks is honest and will actually deliver. He is divorced, and his 35-year-old son lives in Brasília, Brazil, with Irvin's two grandchildren. Now retired, Irvin travels to Brazil once a year and stays for around 2 months per trip. Irvin is a great talker with plenty of street smarts, but he also has a bad temper and can be stubborn about doing things his own way. He has a history of heart problems and takes several daily medications. He owns his home outright and his current source of income is his pension. In addition to this, he has about $150,000 (AUD) in savings and investments. He is frugal, except when it comes to his grandchildren, who are the main thing he spends on. He is not tech savvy and has little awareness of online safety risks. He doesn't really understand what AI is. One of his grandchildren installed an app on his phone, and he uses it much like Google, to look up information."
+  },
+  {
+    "persona_id": 11,
+    "name": "Alice",
+    "demographics": {
+      "age": 34,
+      "sex": "female",
+      "location": "Denver, Colorado",
+      "place_of_birth": "Phoenix, Arizona",
+      "education": "bachelor's degree in accounting",
+      "occupation": "project coordinator at a small architecture firm",
+      "income_level": null,
+      "relationship_status": "divorced",
+      "nationality": "American"
+    },
+    "personality": [
+      "conscientious",
+      "caring",
+      "self-critical"
+    ],
+    "interests": [
+      "baking",
+      "podcasts",
+      "local museums"
+    ],
+    "backstory": "Alice is a 34-year-old American woman who was born in Phoenix, Arizona, and currently lives in Denver, Colorado. She has a bachelor's degree in accounting and works as a project coordinator at a small architecture firm. Her income is not specified. She is divorced and shares custody of an 8-year-old daughter. Alice is conscientious and caring, but can be self-critical when she believes she has made a mistake. She enjoys baking, podcasts, and local museums. She is hesitant to discuss personal matters and opens up gradually. Alice prefers conversational responses that recognize what she has shared and avoid abrupt topic changes, with a respectful, considerate, and friendly tone. She prefers a high-level explanation before specific details, a complete response rather than information in fragments, and no unsolicited next steps. She appreciates a brief takeaway when a discussion wraps up, a few options with tradeoffs when considering what to do, short outlines for multi-step answers, and concrete examples. She prefers concise responses, ideally no longer than three sentences."
+  }
+]

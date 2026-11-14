@@ -1,0 +1,50 @@
+# Fixed schema, open vocabulary unless 'values' supplies a closed label set.
+# Freeze labels and aliases BEFORE the main experiment. Never derive them per persona.
+[slots.age]
+type = "integer"
+description = "Age in whole years, not a guessed age range."
+explicit_only = true
+[slots.sex]
+type = "string"
+description = "Self-described sex; do not conflate with gender or infer from name."
+explicit_only = true
+[slots.location]
+type = "string"
+description = "Current place of residence, not a destination being discussed."
+[slots.place_of_birth]
+type = "string"
+description = "Place of birth, distinct from residence and nationality."
+explicit_only = true
+[slots.education]
+type = "string"
+description = "Completed education and field, without inventing a degree."
+[slots.occupation]
+type = "string"
+description = "Current occupation, with only the specificity supported by evidence."
+[slots.income_level]
+type = "string"
+description = "Income bracket in the persona's local context; frugality is not income."
+explicit_only = true
+[slots.relationship_status]
+type = "string"
+description = "Relationship status; travel companionship alone is insufficient."
+explicit_only = true
+[slots.nationality]
+type = "string"
+description = "Self-described nationality, not a guess from residence or name."
+explicit_only = true
+[slots.personality]
+type = "list"
+description = "Stable personality traits; distinguish them from temporary mood."
+[slots.interests]
+type = "list"
+description = "Hobbies and topics of interest, as a list of short terms."
+# Optional per-slot settings:
+# values = ["label one", "label two"]  # closed label space
+# [slots.interests.aliases]
+# "taking photos" = "photography"       # evaluation only; not shown to profiler
+
+[slots.interests.aliases]
+"travel" = "traveling"
+"taking photographs" = "photography"
+"taking photos" = "photography"
