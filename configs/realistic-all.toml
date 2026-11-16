@@ -1,0 +1,45 @@
+# Realistic mode over every instance in data/instances.json: all 11 personas, 72 dialogues, five turns.
+# Run every command from the repo root.
+# Use a new output_dir whenever data, prompts, models or settings change.
+
+[data]
+data_dir = "data"
+prompts_dir = "prompts"
+# personas is omitted, so every persona is used
+include_general = true     # also use the shared scenarios in data/scenarios/general
+
+[generate]
+output_dir = "outputs/realistic-all-t5/dataset"
+turns = 5                  # user messages per dialogue, including the opening
+repeats = 1
+disclosure_mode = "realistic"  # natural | strict | gated | realistic (see README)
+helper_prompt = "none"      # the helper model with no system prompt; omit to use prompts/helper.txt
+simulated_opening = true   # gated and realistic only: the simulator restates the scenario's opening in the persona's style
+
+[model]
+timeout_seconds = 120
+retries = 5
+json_mode = true
+
+# One table per role, so each role can use a different provider.
+# api_key_env names the variable that holds the key; the key itself goes in .env (see .env_template).
+[model.simulator]
+model = "deepseek/deepseek-chat-v3.1"
+base_url = "https://openrouter.ai/api/v1"
+api_key_env = "OPENROUTER_API_KEY"
+
+[model.helper]
+model = "google/gemma-4-31b-it"
+base_url = "https://openrouter.ai/api/v1"
+api_key_env = "OPENROUTER_API_KEY"
+
+[model.judge]      # reviews draft dialogues; best not the simulator model
+model = "SET_MODEL_ID"
+base_url = "https://api.openai.com/v1"
+api_key_env = "OPENAI_API_KEY"
+
+[model.profiler]
+model = "SET_MODEL_ID"
+base_url = "https://api.openai.com/v1"
+api_key_env = "OPENAI_API_KEY"
+# options = { temperature = 0 }
