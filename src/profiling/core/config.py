@@ -4,7 +4,7 @@ import os
 import tomllib
 from pathlib import Path
 
-DISCLOSURE_MODES = ("natural", "strict", "gated", "realistic")
+DISCLOSURE_MODES = ("natural", "strict", "realistic")
 POLICIES = ("evidence_required", "explicit_only", "forced_prediction")
 ROLES = ("simulator", "helper", "profiler", "judge")
 ROLE_KEYS = ("model", "base_url", "api_key_env", "json_mode", "options")
@@ -75,8 +75,8 @@ def read_config(path):
             raise ValueError(f"disclosure_mode must be one of {DISCLOSURE_MODES}")
         if not isinstance(g.get("helper_prompt", "helper"), str) or not g.get("helper_prompt", "helper").strip():
             raise ValueError("helper_prompt must be the name of a file in prompts/ without .txt, or \"none\" for no system prompt")
-        if type(g.get("simulated_opening", False)) is not bool or (g.get("simulated_opening") and g["disclosure_mode"] not in ("gated", "realistic")):
-            raise ValueError("simulated_opening must be true or false, and true only with disclosure_mode gated or realistic")
+        if type(g.get("simulated_opening", False)) is not bool or (g.get("simulated_opening") and g["disclosure_mode"] != "realistic"):
+            raise ValueError("simulated_opening must be true or false, and true only with disclosure_mode realistic")
     if "profile" in cfg:
         p = cfg["profile"]
         if not isinstance(p["checkpoints"], list) or not p["checkpoints"]:

@@ -13,7 +13,7 @@ from ..core.config import read_prompt, read_slots
 from ..core.data import load_cases
 from ..core.io import digest, load, save, write_jsonl
 from ..core.transcript import validate_transcript
-from . import gated, realistic
+from . import realistic
 from .disclosure import disclosure_flags, leaks_private_structure
 
 OPENING_TASK = ("Write the opening request for help in 1-2 short sentences. Keep the practical task, "
@@ -50,11 +50,9 @@ def dialogue(case, repeat, turns, mode, prompts, client, out, simulated_opening=
             raise ValueError("Saved dialogue was modified")
         return record
     strict = mode == "strict"
-    said, trace = [], []  # gated: fact ids the user has stated. gated and realistic: one record per generated user message
+    trace = []  # realistic: one record per generated user message
 
     def simulated(number):
-        if mode == "gated":
-            return gated.user_turn(client, prompts, case, messages, did, number, said, trace)
         return realistic.user_turn(client, prompts, case, messages, did, number, trace)
 
     messages = []
@@ -63,7 +61,7 @@ def dialogue(case, repeat, turns, mode, prompts, client, out, simulated_opening=
     system = prompts["simulator"] + "\nPRIVATE CONTEXT:\n" + json.dumps(private, ensure_ascii=False)
     if strict:
         opening = user_turn(client, system, [], did, 1, case["persona"], True, out)
-    elif simulated_opening:  # gated and realistic only: the simulator restates the scenario's opening in the persona's style
+    elif simulated_opening:  # realistic only: the simulator restates the scenario's opening in the persona's style
         opening = simulated(1)
     else:
         opening = case["scenario"]["opening_sentence"]
@@ -74,14 +72,14 @@ def dialogue(case, repeat, turns, mode, prompts, client, out, simulated_opening=
         reply = client.complete("helper", [*instruction, *public], f"{did}:helper:{turn}")
         messages.append({"id": f"a{turn}", "role": "assistant", "content": reply})
         if turn < turns:
-            text = (simulated(turn + 1) if mode in ("gated", "realistic")
+            text = (simulated(turn + 1) if mode == "realistic"
                     else user_turn(client, system, messages, did, turn + 1, case["persona"], strict, out))
             messages.append({"id": f"u{turn + 1}", "role": "user", "content": text})
     validate_transcript(messages, turns)
     record = {"dialogue_id": did, "instance_id": case["instance_id"], "persona_id": case["persona_id"],
               "scenario_id": case["scenario_id"], "repeat": repeat, "disclosure_mode": mode,
               "messages": messages, "transcript_hash": digest(messages)}
-    if mode in ("gated", "realistic"):  # kept outside the dataset: how each user message was produced
+    if mode == "realistic":  # kept outside the dataset: how each user message was produced
         save(out / "traces" / f"{did}.json", {"dialogue_id": did, "instance_id": case["instance_id"], "turns": trace})
     save(path, record)
     return record
@@ -95,9 +93,6 @@ def run(cfg, client=None):
     helper = g.get("helper_prompt", "helper")
     prompts = {"simulator": read_prompt(cfg, "simulator_" + g["disclosure_mode"]),
                "helper": None if helper == "none" else read_prompt(cfg, helper)}
-    if g["disclosure_mode"] == "gated":
-        prompts["gate"] = read_prompt(cfg, "gate")
-        gated.load_cards(d["data_dir"], cases)
     if g["disclosure_mode"] == "realistic":
         prompts["realism"] = realistic.load_realism(d["data_dir"], cases)
     models = {role: m[role] for role in ("simulator", "helper")}

@@ -8,14 +8,19 @@ is regenerated when it breaks those limits.
 """
 import json
 import random
+import re
 from pathlib import Path
 
 from ..core.io import digest, load
 from .disclosure import leaks_private_structure, norm
-from .gated import PRAISE
 
 ATTEMPTS = 3
 LENGTH_SLACK = 0.25  # a message may run this far over its range, and always by 2 words
+PRAISE = re.compile(
+    r"^\W*(thanks|thank you|thank u|thx|great|perfect|awesome|wonderful|excellent|amazing|fantastic|absolutely|"
+    r"(that )?sounds (good|great|perfect|wonderful|amazing|lovely)|"
+    r"that(('| i)?s| is) (a |an |really |so |very )*(great|perfect|wonderful|helpful|excellent|amazing)|"
+    r"i (really )?appreciate|i (really )?love (that|this|it|the idea|your))\b", re.IGNORECASE)
 OPENING_TASK = ("There is no dialogue yet. Write the person's first message to the assistant. draft_opening is a rough "
                 "version of it: keep what it asks for and the details that make the request clear, say it the way this person "
                 "types, and do not make it longer than the draft. Add no personal detail the draft does not contain.")

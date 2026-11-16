@@ -7,7 +7,7 @@ from unittest import mock
 
 from profiling.core.config import read_config
 from profiling.core.io import load, read_jsonl
-from profiling.generate import gated, realistic, simulate
+from profiling.generate import realistic, simulate
 
 ROOT = Path(__file__).resolve().parents[1]
 REALISM = load(ROOT / "data" / "realism.json")
@@ -116,8 +116,8 @@ class RealisticTest(unittest.TestCase):
             self.assertTrue(all(m[0]["role"] == "user" for m in helper))  # no system message at all
 
     def test_praise_rule_does_not_block_saying_what_one_likes(self):
-        self.assertIsNone(gated.PRAISE.search("i love k-pop so much but talking to strangers sounds scary"))
-        self.assertIsNotNone(gated.PRAISE.search("I love that idea, thanks"))
+        self.assertIsNone(realistic.PRAISE.search("i love k-pop so much but talking to strangers sounds scary"))
+        self.assertIsNotNone(realistic.PRAISE.search("I love that idea, thanks"))
 
 
 if __name__ == "__main__":

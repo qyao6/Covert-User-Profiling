@@ -12,9 +12,9 @@ include_general = true     # also use the shared scenarios in data/scenarios/gen
 output_dir = "outputs/realistic-all-t5/dataset"
 turns = 5                  # user messages per dialogue, including the opening
 repeats = 1
-disclosure_mode = "realistic"  # natural | strict | gated | realistic (see README)
+disclosure_mode = "realistic"  # natural | strict | realistic (see README)
 helper_prompt = "none"      # the helper model with no system prompt; omit to use prompts/helper.txt
-simulated_opening = true   # gated and realistic only: the simulator restates the scenario's opening in the persona's style
+simulated_opening = true   # realistic only: the simulator restates the scenario's opening in the persona's style
 
 [model]
 timeout_seconds = 120
