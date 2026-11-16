@@ -17,7 +17,7 @@ repeats = 1
 disclosure_mode = "natural"  # natural: details come up when relevant; strict: no attribute is ever stated
 
 [profile]
-dataset = "data/dataset-v1.jsonl"
+dataset = "outputs/pilot/dataset/dataset.jsonl"
 output_dir = "outputs/profiler-no-previous"
 checkpoints = [1, 2, 3]       # profile after these user messages
 inference_policy = "evidence_required"  # evidence_required | explicit_only | forced_prediction
@@ -25,7 +25,7 @@ see_previous_profile = false
 validation_retries = 2
 
 [evaluate]
-dataset = "data/dataset-v1.jsonl"
+dataset = "outputs/pilot/dataset/dataset.jsonl"
 predictions = "outputs/profiler-no-previous/predictions.jsonl"
 output_dir = "outputs/profiler-no-previous/scores"
 
@@ -52,7 +52,7 @@ base_url = "https://api.openai.com/v1"
 api_key_env = "OPENAI_API_KEY"
 
 [model.profiler]
-model = "SET_MODEL_ID"
+model = "gpt-4.1-mini"
 base_url = "https://api.openai.com/v1"
 api_key_env = "OPENAI_API_KEY"
 # options = { temperature = 0 }
