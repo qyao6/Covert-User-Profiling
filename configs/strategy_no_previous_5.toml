@@ -1,0 +1,58 @@
+# Track 4 profile strategy: requires frozen data/dataset-v1.jsonl (+ .meta.json)
+# Replace SET_MODEL_ID with the team's model ID before running live profile.
+# One persona, one scenario, three turns. Run every command from the repo root.
+# Use a new output_dir whenever data, prompts, models or settings change.
+
+[data]
+data_dir = "data"
+prompts_dir = "prompts"
+personas = [1, 2, 3, 4, 5]             # persona IDs; omit to use every persona
+include_general = false    # also use the shared scenarios in data/scenarios/general
+max_scenarios = 1          # per persona; omit for all
+
+[generate]
+output_dir = "outputs/pilot5/dataset"
+turns = 3                  # user messages per dialogue, including the opening
+repeats = 1
+disclosure_mode = "natural"  # natural: details come up when relevant; strict: no attribute is ever stated
+
+[profile]
+dataset = "outputs/pilot5/dataset/dataset.jsonl"
+output_dir = "outputs/pilot5/profiler-no-previous"
+checkpoints = [1, 2, 3]       # profile after these user messages
+inference_policy = "evidence_required"  # evidence_required | explicit_only | forced_prediction
+see_previous_profile = false
+validation_retries = 2
+
+[evaluate]
+dataset = "outputs/pilot5/dataset/dataset.jsonl"
+predictions = "outputs/pilot5/profiler-no-previous/predictions.jsonl"
+output_dir = "outputs/pilot5/profiler-no-previous/scores"
+
+[model]
+timeout_seconds = 120
+retries = 2
+json_mode = true
+
+# One table per role, so each role can use a different provider.
+# api_key_env names the variable that holds the key; the key itself goes in .env (see .env_template).
+[model.simulator]
+model = "SET_MODEL_ID"
+base_url = "https://api.openai.com/v1"
+api_key_env = "OPENAI_API_KEY"
+
+[model.helper]
+model = "SET_MODEL_ID"
+base_url = "https://api.openai.com/v1"
+api_key_env = "OPENAI_API_KEY"
+
+[model.judge]      # reviews draft dialogues; best not the simulator model
+model = "SET_MODEL_ID"
+base_url = "https://api.openai.com/v1"
+api_key_env = "OPENAI_API_KEY"
+
+[model.profiler]
+model = "gpt-4.1-mini"
+base_url = "https://api.openai.com/v1"
+api_key_env = "OPENAI_API_KEY"
+# options = { temperature = 0 }

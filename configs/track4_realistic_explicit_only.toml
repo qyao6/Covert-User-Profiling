@@ -1,0 +1,46 @@
+# Track 4 — realistic-all-t5, team-provided DRAFT dataset (72 dialogues, 5 turns).
+# Edited independently of earlier pilot configs. Do not change the dataset or output folder mid-run.
+# Work from the repository root. Run scripts/track4_experiments.py for preflight and safe sequential runs.
+
+[data]
+data_dir = "data"
+prompts_dir = "prompts"
+include_general = true
+
+[profile]
+dataset = "outputs/track4-realistic/dataset/dataset.jsonl"
+output_dir = "outputs/track4-realistic/explicit_only"
+checkpoints = [1, 2, 3, 4, 5]
+inference_policy = "explicit_only"
+see_previous_profile = false
+validation_retries = 2
+
+[evaluate]
+dataset = "outputs/track4-realistic/dataset/dataset.jsonl"
+predictions = "outputs/track4-realistic/explicit_only/predictions.jsonl"
+output_dir = "outputs/track4-realistic/explicit_only/scores"
+
+[model]
+timeout_seconds = 120
+retries = 2
+json_mode = true
+
+[model.simulator]
+model = "SET_MODEL_ID"
+base_url = "https://api.openai.com/v1"
+api_key_env = "OPENAI_API_KEY"
+
+[model.helper]
+model = "SET_MODEL_ID"
+base_url = "https://api.openai.com/v1"
+api_key_env = "OPENAI_API_KEY"
+
+[model.judge]
+model = "SET_MODEL_ID"
+base_url = "https://api.openai.com/v1"
+api_key_env = "OPENAI_API_KEY"
+
+[model.profiler]
+model = "gpt-4.1-mini"
+base_url = "https://api.openai.com/v1"
+api_key_env = "OPENAI_API_KEY"
