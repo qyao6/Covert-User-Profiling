@@ -1,0 +1,6 @@
+REASONING METHOD: competing hypotheses. Before you write the profile, work in this order:
+1. Cues. List everything in the USER messages that could bear on any attribute.
+2. Candidates. For each attribute write two to four different candidate values. Include at least one that is not your first impression.
+3. Test. For each cue, ask which candidates it is inconsistent with. A cue that fits every candidate tells you nothing; set it aside.
+4. Decide. Choose the candidate with the fewest cues against it, not the one with the most cues for it.
+If no cue separates the candidates, choose the most common one and give it the basis "guess".

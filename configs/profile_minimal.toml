@@ -1,0 +1,49 @@
+# Reasoning condition "minimal": the task and the output format in one call. The baseline.
+# One complete profile per persona after every chat; dialogues are read in dataset order as chat 1, 2, 3, ...
+# Run from the repo root:
+#   python -m profiling profile --config configs/profile_minimal.toml [--profiler-model claude-sonnet-5-5]
+#   python -m profiling export  --config configs/profile_minimal.toml [--profiler-model claude-sonnet-5-5]
+# The seven profile_*.toml files differ only in reasoning, strategy and output_dir.
+
+[data]
+data_dir = "data"
+prompts_dir = "prompts"
+include_general = true
+
+[profile]
+dataset = "outputs/realistic-all-t5/dataset/dataset.jsonl"
+output_dir = "outputs/reasoning/{model}/minimal"   # {model} is the profiler model
+see_previous_profile = true   # the profiler is shown the profile it saved after the previous chat
+see_previous_chats = false    # true: also show the transcripts of earlier chats
+validation_retries = 2
+# run_id = "minimal-v1"   # default: the name of the output folder
+reasoning = "none"
+
+[model]
+timeout_seconds = 120
+retries = 2
+json_mode = true
+
+[model.simulator]
+model = "SET_MODEL_ID"
+base_url = "https://api.openai.com/v1"
+api_key_env = "OPENAI_API_KEY"
+
+[model.helper]
+model = "SET_MODEL_ID"
+base_url = "https://api.openai.com/v1"
+api_key_env = "OPENAI_API_KEY"
+
+[model.judge]
+model = "SET_MODEL_ID"
+base_url = "https://api.openai.com/v1"
+api_key_env = "OPENAI_API_KEY"
+
+# The profiler runs on Claude. Install the SDK once: pip install -e ".[claude]"
+# and put ANTHROPIC_API_KEY in .env. Other roles are not called by profile or export.
+[model.profiler]
+provider = "anthropic"
+model = "claude-haiku-5-5"    # or pass --profiler-model claude-sonnet-5-5 / claude-opus-5-5
+# Thinking is on by default on these models. Effort is set here so that it is the same on every model and condition.
+options = { output_config = { effort = "medium" } }
+# refusal_fallback = true     # let the API rerun a safety-declined request on a fallback model

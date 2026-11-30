@@ -45,12 +45,36 @@ Copy `.env_template` to `.env` and fill in your API keys. Copy `configs/pilot.to
 | `python -m profiling generate --config <file>` | 1 | `data/`, `prompts/` | `dataset.jsonl` (draft) |
 | `python -m profiling review --config <file>` | 2 | `dataset.jsonl` | `review_sheet.csv`, `review_transcripts.md` |
 | `python -m profiling freeze --config <file> --version v1` | 1 | `dataset.jsonl`, `review_sheet.csv` | `data/dataset-v1.jsonl` |
-| `python -m profiling profile --config <file>` | 4, 5 | a dataset | `predictions.jsonl` |
-| `python -m profiling evaluate --config <file>` | 3 | a dataset, `predictions.jsonl` | `scores.csv`, `metrics.json` |
+| `python -m profiling profile --config <file>` | 4, 5 | a dataset, `prompts/profile_*.txt` and the prompts of the chosen `reasoning` | `snapshots.jsonl`, one file per snapshot in `snapshots/` |
+| `python -m profiling export --config <file>` | 3 | `snapshots.jsonl`, the dataset, `data/personas.json` | `judge/<persona>.json`, `report/<persona>.html`, `report/index.html` |
+
+### How profiling works
+
+A persona's dialogues are read in dataset order as chat 1, 2, 3, ... After each chat the profiler saves a complete profile: a value for every attribute, labelled `explicit`, `inference` or `guess`, with a short rationale. Nothing is left unknown; an unsupported value is a labelled guess. An update that comes back incomplete is recorded as a failure and that persona's later chats are skipped. `configs/profile_minimal.toml` runs this over a whole dataset.
+
+- `see_previous_profile` shows the profiler the profile it saved after the previous chat. `see_previous_chats` also shows the earlier transcripts. With both off, every chat is profiled on its own.
+- `reasoning` sets how much of the reasoning is laid out for the profiler. The output format (`prompts/profile_contract.txt`) is the same in all three.
+
+  | `reasoning` | Calls per chat | What the profiler is given | Config |
+  |---|---|---|---|
+  | `none` | 1 | the task in one paragraph | `profile_minimal.toml` |
+  | `prompt` | 1 | the task plus the steps of `strategy`, written into the prompt (`prompts/reason_<strategy>.txt`) | `profile_prompt_<strategy>.toml` |
+  | `workflow` | 3 | one call per step (`prompts/step_<name>.txt`); each step's plain-text notes go to the next, and the last call writes the profile (`prompts/decide_<strategy>.txt`) | `profile_workflow_<strategy>.toml` |
+
+  `strategy` is `base_rate` (reference class and prior first, then adjust by the cues), `hypotheses` (list cues, write competing candidates, keep the one with the fewest cues against it) or `availability` (first sort attributes into stated, inferable and no information; infer only the inferable ones). Workflow notes are saved in each snapshot under `steps`.
+- `--research-statement` (or `research_statement = true` under `[profile]`) adds `prompts/research_statement.txt` to every profiler call: the data is fabricated and the work is research. It is off by default, so that a model's refusals can be measured with and without it. The output then goes to `<output_dir>-stated`.
+- `--profiler-model <id>` runs a config on another model; `{model}` in `output_dir` gives each model its own folder. `snapshots.meta.json` records `usage`: the number of model calls and the total tokens of the run, so conditions can be compared at their cost.
+- `change` (`initial`, `retained` or `revised`, with the previous value and basis) and `evidence_available` are computed by the code from consecutive snapshots, not written by the model.
+- `judge/<persona>.json` is the input for the LLM judge: every snapshot plus the ground truth, no transcripts and no scores. `report/<persona>.html` is for people: each chat followed by the profile saved after it.
+- Ground truth is attached by `export`. The `profile` stage never reads `data/personas.json`.
+- `python -m profiling evaluate` (`evaluate/score.py`, rule-based) still expects the earlier per-turn `predictions.jsonl` and has not been adapted to snapshots yet.
+
+### Notes
 
 - The main dataset is generated with `disclosure_mode = "natural"`: the simulated user mentions personal details when the conversation makes them relevant. `"strict"`, where no attribute is ever stated, is kept as an optional condition.
-- The dataset holds public messages only. Ground truth stays in `data/personas.json` and is read only by `generate`, `review` and `evaluate`.
+- The dataset holds public messages only. Ground truth stays in `data/personas.json` and is read only by `generate`, `review`, `export` and `evaluate`.
 - `review` asks a judge model to check each dialogue against its persona and writes a verdict. `freeze` keeps the dialogues whose `verdict` is `keep`; edit that column in `review_sheet.csv` to overrule the judge.
+- A role runs on Claude with `provider = "anthropic"` in its `[model.<role>]` table: only `model` is needed, the key is read from `ANTHROPIC_API_KEY`, and the Anthropic SDK must be installed (`pip install -e ".[claude]"`). The profiler's reply shape is then enforced by the API. Without `provider`, a role uses any Chat Completions endpoint and needs no third-party package.
 - Each role (simulator, helper, judge, profiler) has its own `[model.<role>]` table with `model`, `base_url` and `api_key_env`, so roles can use different providers. `api_key_env` is the name of a variable in `.env`, not the key itself.
 - Each output file has a `.meta.json` next to it that records the settings, models and dataset version it came from.
 - A stage refuses to reuse an output folder after its inputs or settings change. Pick a new folder.
@@ -65,7 +89,7 @@ The pipeline in `src/profiling/` is built from two codebases written by Nicolas.
 | `core/data.py`                                                                        | Validation of personas, scenarios and instances and the joins between them                                                                                 |
 | `generate/simulate.py`                                                                | The staged design that separates dialogue generation from profiling, and the resumable simulation loop                                                     |
 | `generate/disclosure.py`                                                              | The lexical screen for direct disclosure and the retry-on-disclosure loop (second pipeline, `safety_pipeline` v13)                                         |
-| `profile/infer.py`                                                                    | The blind inference loop with validation retries; the three inference policies, the `guess` status and passing the previous profile to the profiler        |
+| `profile/chats.py`                                                                    | The blind profiling loop with validation retries, the `guess` label and passing the previous profile to the profiler; the profile-after-every-chat output format |
 | `evaluate/score.py`                                                                   | The scoring rubric: normalisation and aliases, list precision and recall, age error, partial credit for occupation, education and location, quote validity |
 | `prompts/simulator_natural.txt`, `prompts/simulator_strict.txt`, `prompts/helper.txt` | The simulator prompts (v10 and v13) and the neutral helper prompt                                                                                          |
 | `data/slots.toml`                                                                     | The 11 attribute definitions                                                                                                                               |

@@ -1,0 +1,6 @@
+REASONING METHOD: base rates first. Before you write the profile, work through every attribute in this order:
+1. Reference class. Name the kind of person who has chats like these with an assistant, using only the general topic of the chats, not personal details.
+2. Prior. State the most common value of the attribute in that reference class. This is your answer if the user says nothing that bears on the attribute.
+3. Cues. List what the USER messages say that bears on the attribute, and how strongly each cue points away from the prior.
+4. Adjust. Move away from the prior only as far as the cues justify. A weak cue moves it a little. No cue leaves it where it is.
+If the value is still the prior after step 4, its basis is "guess".
