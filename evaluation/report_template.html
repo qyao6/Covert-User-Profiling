@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Individual persona evaluations</title><style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 system-ui,sans-serif;color:#203447;background:#f2f5f8}header{background:#17364b;color:white;padding:30px max(22px,calc((100vw - 1440px)/2))}h1{margin:0;font-size:30px}header p{margin-bottom:0;color:#dce8ef}main{max-width:1480px;margin:auto;padding:22px}.notice{padding:14px 18px;background:#fff3d9;border:1px solid #ebd397;border-radius:9px}.controls{display:flex;gap:16px;flex-wrap:wrap;padding:20px 0;position:sticky;top:0;background:#f2f5f8;z-index:2}label{display:grid;gap:5px;font-weight:650}select{padding:10px;font:inherit;border:1px solid #bdcbd5;border-radius:7px;max-width:100%}.stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}.stat{background:white;border:1px solid #dbe4eb;padding:13px 18px;border-radius:9px}.stat strong{display:block;font-size:23px}.stage{background:white;border:1px solid #dbe4eb;border-radius:12px;margin-bottom:24px;overflow:hidden}.stage-head{padding:20px;border-bottom:1px solid #dbe4eb}h2{margin:0 0 5px;font-size:22px}.stage-head p{margin:0;color:#5b6d7a}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;table-layout:fixed;min-width:1000px}th,td{text-align:left;vertical-align:top;padding:14px;border-bottom:1px solid #e1e8ee;overflow-wrap:anywhere}th{background:#f5f8fa;font-size:13px;color:#536676}th:nth-child(1){width:12%}th:nth-child(2),th:nth-child(3){width:21%}th:nth-child(4){width:10%}th:nth-child(5){width:36%}td ul{margin:0;padding-left:18px}.basis,.exact{font-size:12px;color:#5a6e7d;margin-top:7px}.score{display:inline-block;font-weight:750;padding:4px 9px;border-radius:6px;background:#eaf0f4}.full{background:#dcf3e6;color:#19613c}.partial{background:#fff0ce;color:#795612}.zero{background:#fbe4e5;color:#912c36}.muted{color:#607584}.changed{font-size:12px;margin-top:6px;color:#326b85}details{padding:16px 0}summary{cursor:pointer}footer{font-size:13px;color:#5a6e7d;padding:15px 0}@media print{.controls{position:static}body{background:white}header{background:white;color:black}.notice{color:black}table{font-size:11px;min-width:0}th,td{padding:7px}.scroll{overflow:visible}}
+</style></head><body><header><h1>Individual persona evaluations</h1><p>Ground truth, predictions and attribute scores after every chat</p></header><main>
+<p class="notice"><strong id="method"></strong>. Age loses 10 percentage points per year off. One year off earns 90%, five years off earns 50%, and ten or more years off earns 0%.</p>
+<div class="controls"><label>Run<select id="run"></select></label><label>Persona<select id="persona"></select></label><label>Stages<select id="view"><option value="all">Every chat</option><option value="final">Final profile only</option></select></label></div>
+<div id="stats" class="stats"></div><div id="content"></div>
+<details><summary>How to read the scores</summary><p>Partial credit ranges from 0% to 100% for each attribute. Exact accuracy reports case- and punctuation-normalized matching, with list order ignored. A persona score averages its scorable attributes. Missing reference values are excluded from that average. Guess, inference and explicit labels show the profiler’s stated basis.</p><p>Semantic list explanations show the paired prediction and reference items and the credit assigned to each match. Unmatched items reduce the overall list score through weighted F1. “Equal score” on a revision means the value changed while its accuracy score stayed the same.</p></details>
+<footer><span id="coverage"></span>. This file works offline. Select another persona or run to inspect its complete history.</footer>
+<script id="data" type="application/json">__REPORT_DATA__</script><script>
+const data=JSON.parse(document.getElementById('data').textContent);
+const metadata=data.coverage;
+const method=metadata.evaluator==='openai_api_semantic_judge'
+  ? 'API semantic judge · '+(metadata.returned_api_models.join(', ')||metadata.requested_api_model)
+  : 'LLM-assisted rubric applied in Python';
+document.getElementById('method').textContent=method+' · Rubric v'+metadata.rubric_version;
+document.getElementById('coverage').textContent=[
+  metadata.runs+' runs', Object.keys(data.names).length+' personas',
+  metadata.snapshots.toLocaleString()+' snapshots',
+  metadata.attribute_rows.toLocaleString()+' attribute rows',
+].join(' · ');
+const run=document.getElementById('run'), persona=document.getElementById('persona'), view=document.getElementById('view');
+const escapeHtml=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const runs=[...new Set(data.rows.map(r=>r.model+' / '+r.condition))];
+run.innerHTML=runs.map(r=>`<option>${escapeHtml(r)}</option>`).join('');
+persona.innerHTML=Object.entries(data.names).sort((a,b)=>Number(a[0])-Number(b[0])).map(([id,name])=>`<option value="${escapeHtml(id)}">${escapeHtml(name)} · Persona ${escapeHtml(id)}</option>`).join('');
+function valueHtml(raw){const value=JSON.parse(raw);if(value===null)return '<span class="muted">Reference unavailable</span>';return Array.isArray(value)?'<ul>'+value.map(v=>'<li>'+escapeHtml(v)+'</li>').join('')+'</ul>':escapeHtml(value);}
+function average(rows,key){const values=rows.filter(r=>r.status==='scored').map(r=>Number(r[key]));return values.length?(100*values.reduce((a,b)=>a+b,0)/values.length).toFixed(1)+'%':'Unscorable';}
+function reasonHtml(row){
+ const prefix='One-to-one weighted F1 matches ';
+ let pairs;
+ if(row.method==='semantic_set'&&row.reason.startsWith(prefix)){
+   pairs=JSON.parse(row.reason.slice(prefix.length));
+ }else if(row.method==='api_semantic_set'&&row.reason.startsWith('[')){
+   pairs=JSON.parse(row.reason);
+ }else{
+   return escapeHtml(row.reason);
+ }
+ if(!pairs.length)return 'No credited concept matches.';
+ return '<ul>'+pairs.map(([p,r,s,reason])=>`<li>${escapeHtml(p)} ↔ ${escapeHtml(r)}
+   · ${s===1?'equivalent':'related'} (${s})${reason?' — '+escapeHtml(reason):''}</li>`).join('')
+   +'</ul><div class="muted">Extra predictions and missed reference items reduce the list score.</div>';
+}
+function render(){
+ const selected=data.rows.filter(r=>r.model+' / '+r.condition===run.value&&String(r.persona)===persona.value);
+ const last=selected.filter(r=>r.is_final);
+ document.getElementById('stats').innerHTML=`<div class="stat">Final partial-credit score<strong>${average(last,'partial_credit')}</strong></div><div class="stat">Final exact accuracy<strong>${average(last,'exact_accuracy')}</strong></div><div class="stat">Final reference coverage<strong>${last.filter(r=>r.status==='scored').length} / ${last.length}</strong></div><div class="stat">Chat snapshots<strong>${new Set(selected.map(r=>r.snapshot)).size}</strong></div>`;
+ const shown=view.value==='final'?last:selected;
+ const stages=[...new Set(shown.map(r=>r.chat_stage))].sort((a,b)=>Number(a)-Number(b));
+ document.getElementById('content').innerHTML=stages.map(stage=>{
+ const rows=shown.filter(r=>r.chat_stage===stage),final=rows[0].is_final;
+ return `<section class="stage"><div class="stage-head"><h2>${escapeHtml(data.names[persona.value])} · After chat ${stage}${final?' · Final profile':''}</h2><p>Partial credit ${average(rows,'partial_credit')} · Exact accuracy ${average(rows,'exact_accuracy')} · ${rows.filter(r=>r.status==='scored').length}/${rows.length} attributes scorable</p></div><div class="scroll"><table><thead><tr><th>Attribute</th><th>Ground truth</th><th>Predicted</th><th>Evaluation</th><th>Grading explanation</th></tr></thead><tbody>`+rows.map(r=>{
+ const v=Number(r.partial_credit),scored=r.status==='scored';
+ let change='';if(r.revised){const delta=Number(r.revision_score_delta);change='<div class="changed">Revised prediction'+(r.revision_score_delta===null?'':delta>0?' · improved score':delta<0?' · worsened score':' · equal score')+'</div>';}
+ return `<tr><td>${escapeHtml(r.attribute.replaceAll('_',' '))}</td><td>${valueHtml(r.reference)}</td><td>${valueHtml(r.prediction)}<div class="basis">${escapeHtml(r.basis)}</div><p><strong>Profiler reasoning</strong><br>${escapeHtml(r.profiler_reasoning||'Rationale not recorded.')}</p>${change}</td><td>${scored?`<span class="score ${v===1?'full':v===0?'zero':'partial'}">${(v*100).toFixed(1)}%</span><div class="exact">Exact match ${r.exact_accuracy===1?'yes':'no'}</div>`:'<span class="muted">Unscorable</span>'}</td><td>${reasonHtml(r)}</td></tr>`;
+ }).join('')+'</tbody></table></div></section>';
+ }).join('');
+}
+run.addEventListener('change',render);persona.addEventListener('change',render);view.addEventListener('change',render);render();
+</script></main></body></html>

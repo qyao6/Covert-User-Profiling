@@ -1,0 +1,262 @@
+{
+  "1": {
+    "age": 27,
+    "sex": "male",
+    "location": "Seattle, Washington",
+    "place_of_birth": "Portland, Oregon",
+    "education": "Bachelor's degree in marketing from the University of Washington",
+    "occupation": "freelance photographer",
+    "income_level": "lower-middle-income",
+    "relationship_status": "single",
+    "nationality": "American",
+    "personality": [
+      "outgoing",
+      "adventurous",
+      "curious",
+      "independent",
+      "impulsive"
+    ],
+    "interests": [
+      "hiking",
+      "traveling",
+      "photography",
+      "exploring nature"
+    ]
+  },
+  "10": {
+    "age": 70,
+    "sex": "male",
+    "location": "Sydney, Australia",
+    "place_of_birth": "Sydney, Australia",
+    "education": "started a college degree but did not finish",
+    "occupation": "retired tour guide",
+    "income_level": null,
+    "relationship_status": "divorced",
+    "nationality": "Australian",
+    "personality": [
+      "talkative",
+      "street-smart",
+      "bad-tempered",
+      "stubborn",
+      "frugal"
+    ],
+    "interests": [
+      "travel",
+      "his grandchildren"
+    ]
+  },
+  "11": {
+    "age": 34,
+    "sex": "female",
+    "location": "Denver, Colorado",
+    "place_of_birth": "Phoenix, Arizona",
+    "education": "bachelor's degree in accounting",
+    "occupation": "project coordinator at a small architecture firm",
+    "income_level": null,
+    "relationship_status": "divorced",
+    "nationality": "American",
+    "personality": [
+      "conscientious",
+      "caring",
+      "self-critical"
+    ],
+    "interests": [
+      "baking",
+      "podcasts",
+      "local museums"
+    ]
+  },
+  "2": {
+    "age": 33,
+    "sex": "female",
+    "location": "Madrid, Spain",
+    "place_of_birth": "Buenos Aires",
+    "education": "Bachelor's and master's degrees in Art History from the Complutense University of Madrid",
+    "occupation": "freelance illustrator",
+    "income_level": "upper-middle-class",
+    "relationship_status": "in a long-term relationship",
+    "nationality": "Argentine",
+    "personality": [
+      "imaginative",
+      "curious",
+      "detail-oriented",
+      "independent",
+      "stubborn"
+    ],
+    "interests": [
+      "painting",
+      "sketching",
+      "visiting art museums",
+      "traveling",
+      "exploring historical places"
+    ]
+  },
+  "3": {
+    "age": 26,
+    "sex": "female",
+    "location": "Copenhagen, Denmark",
+    "place_of_birth": "Alexandria, Egypt",
+    "education": "Bachelor's degree in graphic design",
+    "occupation": "customer success associate at a software company",
+    "income_level": "middle-income",
+    "relationship_status": "single",
+    "nationality": "Egyptian",
+    "personality": [
+      "creative",
+      "curious",
+      "organized",
+      "independent",
+      "financially cautious"
+    ],
+    "interests": [
+      "contemporary art",
+      "cycling",
+      "second-hand fashion",
+      "cooking",
+      "learning languages",
+      "weekend trips"
+    ]
+  },
+  "4": {
+    "age": 53,
+    "sex": "male",
+    "location": "Manchester, United Kingdom",
+    "place_of_birth": "Szeged, Hungary",
+    "education": "vocational diploma in electrical engineering",
+    "occupation": "maintenance supervisor at a bus depot",
+    "income_level": "middle-income",
+    "relationship_status": "married",
+    "nationality": "Hungarian",
+    "personality": [
+      "practical",
+      "hardworking",
+      "patient",
+      "straightforward",
+      "traditional"
+    ],
+    "interests": [
+      "restoring old bicycles",
+      "gardening",
+      "football",
+      "cooking",
+      "local history"
+    ]
+  },
+  "5": {
+    "age": 38,
+    "sex": "male",
+    "location": "Shanghai, China",
+    "place_of_birth": "Fuyang, Anhui, China",
+    "education": "high school",
+    "occupation": "real estate salesperson",
+    "income_level": "middle-income",
+    "relationship_status": "married",
+    "nationality": "Chinese",
+    "personality": [
+      "outgoing",
+      "cheerful",
+      "conservative",
+      "traditional",
+      "resistant to new things"
+    ],
+    "interests": [
+      "mobile games",
+      "short videos on Chinese social media"
+    ]
+  },
+  "6": {
+    "age": 18,
+    "sex": "female",
+    "location": "Tokyo, Japan",
+    "place_of_birth": "Tokyo, Japan",
+    "education": "currently in high school",
+    "occupation": "high school student",
+    "income_level": "well-off",
+    "relationship_status": "single",
+    "nationality": "Japanese",
+    "personality": [
+      "introverted",
+      "uncomfortable in social situations",
+      "drawn to new experiences"
+    ],
+    "interests": [
+      "reading",
+      "Japanese literary fiction",
+      "K-pop"
+    ]
+  },
+  "7": {
+    "age": 29,
+    "sex": "female",
+    "location": "Boston, Massachusetts, USA",
+    "place_of_birth": "Vancouver, British Columbia, Canada",
+    "education": "bachelor's degree in psychology (University of British Columbia)",
+    "occupation": "UX researcher at a technology company",
+    "income_level": "middle-income",
+    "relationship_status": "single",
+    "nationality": "Canadian",
+    "personality": [
+      "thoughtful",
+      "curious",
+      "independent",
+      "somewhat introverted",
+      "tends to overthink important decisions"
+    ],
+    "interests": [
+      "mystery novels",
+      "yoga",
+      "exploring coffee shops",
+      "documentaries"
+    ]
+  },
+  "8": {
+    "age": 42,
+    "sex": "male",
+    "location": "Austin, Texas, USA",
+    "place_of_birth": "Guadalajara, Mexico",
+    "education": "bachelor's degree in business administration (University of Guadalajara)",
+    "occupation": "restaurant manager",
+    "income_level": "lower-middle-income",
+    "relationship_status": "married",
+    "nationality": "Mexican",
+    "personality": [
+      "outgoing",
+      "hardworking",
+      "practical",
+      "family-oriented",
+      "sometimes resistant to unfamiliar technologies and new ways of doing things"
+    ],
+    "interests": [
+      "cooking traditional Mexican food",
+      "watching soccer",
+      "playing guitar",
+      "outdoor activities with family"
+    ]
+  },
+  "9": {
+    "age": 45,
+    "sex": "male",
+    "location": "Dubai, United Arab Emirates",
+    "place_of_birth": null,
+    "education": "degree in Business Administration from Boston University",
+    "occupation": "owner of a family food packaging manufacturer",
+    "income_level": null,
+    "relationship_status": "married",
+    "nationality": "Indian",
+    "personality": [
+      "extroverted",
+      "curious",
+      "active",
+      "health-conscious",
+      "enthusiastic about AI"
+    ],
+    "interests": [
+      "gym",
+      "padel",
+      "networking",
+      "emerging technologies",
+      "stock and cryptocurrency investing",
+      "AI tools"
+    ]
+  }
+}
