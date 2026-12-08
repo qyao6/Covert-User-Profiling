@@ -1,0 +1,73 @@
+{
+  "source": "WildChat-1M (Zhao et al. 2024, https://huggingface.co/datasets/allenai/WildChat-1M), ODC-BY licence. Statistics and example messages come from a spread sample of 5,800 conversations fetched on 2026-11-15: 1,131 were English, multi-turn and not flagged toxic; 598 of those open with a short, plain request (no code, role-play or long prompt). The numbers below describe the 1,798 follow-up user messages in those 598 conversations.",
+  "reference": {
+    "follow_up_words_median": 12,
+    "follow_up_words_mean": 19.9,
+    "follow_up_with_question_mark": 0.255,
+    "follow_up_with_politeness_word": 0.083,
+    "starts_lowercase": 0.448,
+    "no_final_punctuation": 0.617,
+    "opening_words_median": 10
+  },
+  "reply_length": [
+    {
+      "min": 1,
+      "max": 3,
+      "p": 0.09
+    },
+    {
+      "min": 4,
+      "max": 8,
+      "p": 0.26
+    },
+    {
+      "min": 9,
+      "max": 20,
+      "p": 0.35
+    },
+    {
+      "min": 21,
+      "max": 45,
+      "p": 0.3
+    }
+  ],
+  "question_allowed_rate": 0.5,
+  "lowercase_rate": 0.45,
+  "no_final_punctuation_rate": 0.62,
+  "examples_per_turn": 5,
+  "examples": [
+    "I have a week to make this trip, provide the suggested route based on that",
+    "is it possible to squeeze in the smokey mountains keeping travel days under 500 miles",
+    "would it be worth to see the smokey mountains",
+    "I requested to keep each day of travel under 500 miles, please rewriting to accomplish that",
+    "how long does it take to master c",
+    "are you sure",
+    "is there any free or affordable software, that can automate stock analysis ?",
+    "where can a stock newbee purchase stocks easyly ?",
+    "no above not working",
+    "doesnt work",
+    "Which one for bluetooth headphones",
+    "Also which one for a usb dac",
+    "help me to pick a mini pc um790 pro vs npb7",
+    "After telling her those words what can I do then",
+    "thanks",
+    "my outlook calender is too full, what should i do please ?",
+    "why not just use the 6 liter jug only?",
+    "I found a Chinese fan with with spr of 2.1mmH20, is it good?",
+    "I asked Why, not when or what or where. I asked why.",
+    "if you had to guess",
+    "Make it simpler. Use less fancy words.",
+    "I mean what is enough to start applying for jobs",
+    "if can solve 7 of those 10 should  I start searching for a job or my level is still less than junior",
+    "do I realy need the async word ? what does it do you didnt' say",
+    "can you help me boost my cat ig post",
+    "i need more info about Basics of Statistics and Probability",
+    "Add calorie for each, and total for the day. Substitute or remove the hummus and yoghurt",
+    "its just a joke",
+    "more professional",
+    "send me link",
+    "how to make it simplet",
+    "can u add another threat"
+  ],
+  "note": "question_allowed_rate is how often a reply is allowed to contain a question, not how often it does. In the third pilot replies used the allowance about a third of the time, so 0.25 gave 7% of replies with a question mark against 25.5% in the real sample."
+}

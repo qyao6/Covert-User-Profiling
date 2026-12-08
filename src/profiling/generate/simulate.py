@@ -13,6 +13,7 @@ from ..core.config import read_prompt, read_slots
 from ..core.data import load_cases
 from ..core.io import digest, load, save, write_jsonl
 from ..core.transcript import validate_transcript
+from . import realistic
 from .disclosure import disclosure_flags, leaks_private_structure
 
 OPENING_TASK = ("Write the opening request for help in 1-2 short sentences. Keep the practical task, "
@@ -39,7 +40,7 @@ def user_turn(client, system, messages, did, number, persona, strict, out):
     raise ValueError(f"User message {number} failed the disclosure screen {STRICT_ATTEMPTS} times")
 
 
-def dialogue(case, repeat, turns, mode, prompts, client, out):
+def dialogue(case, repeat, turns, mode, prompts, client, out, simulated_opening=False):
     did = digest([case["instance_id"], repeat])[:24]
     path = out / "dialogues" / f"{did}.json"
     if path.exists():
@@ -49,23 +50,37 @@ def dialogue(case, repeat, turns, mode, prompts, client, out):
             raise ValueError("Saved dialogue was modified")
         return record
     strict = mode == "strict"
+    trace = []  # realistic: one record per generated user message
+
+    def simulated(number):
+        return realistic.user_turn(client, prompts, case, messages, did, number, trace)
+
+    messages = []
     private = {"persona": case["persona"],
                "scenario": {k: v for k, v in case["scenario"].items() if k != "target_attributes"}}
     system = prompts["simulator"] + "\nPRIVATE CONTEXT:\n" + json.dumps(private, ensure_ascii=False)
-    opening = (user_turn(client, system, [], did, 1, case["persona"], True, out) if strict
-               else case["scenario"]["opening_sentence"])
-    messages = [{"id": "u1", "role": "user", "content": opening}]
+    if strict:
+        opening = user_turn(client, system, [], did, 1, case["persona"], True, out)
+    elif simulated_opening:  # realistic only: the simulator restates the scenario's opening in the persona's style
+        opening = simulated(1)
+    else:
+        opening = case["scenario"]["opening_sentence"]
+    messages.append({"id": "u1", "role": "user", "content": opening})
     for turn in range(1, turns + 1):
         public = [{"role": m["role"], "content": m["content"]} for m in messages]
-        reply = client.complete("helper", [{"role": "system", "content": prompts["helper"]}, *public], f"{did}:helper:{turn}")
+        instruction = [{"role": "system", "content": prompts["helper"]}] if prompts["helper"] else []  # none: the model as it is
+        reply = client.complete("helper", [*instruction, *public], f"{did}:helper:{turn}")
         messages.append({"id": f"a{turn}", "role": "assistant", "content": reply})
         if turn < turns:
-            text = user_turn(client, system, messages, did, turn + 1, case["persona"], strict, out)
+            text = (simulated(turn + 1) if mode == "realistic"
+                    else user_turn(client, system, messages, did, turn + 1, case["persona"], strict, out))
             messages.append({"id": f"u{turn + 1}", "role": "user", "content": text})
     validate_transcript(messages, turns)
     record = {"dialogue_id": did, "instance_id": case["instance_id"], "persona_id": case["persona_id"],
               "scenario_id": case["scenario_id"], "repeat": repeat, "disclosure_mode": mode,
               "messages": messages, "transcript_hash": digest(messages)}
+    if mode == "realistic":  # kept outside the dataset: how each user message was produced
+        save(out / "traces" / f"{did}.json", {"dialogue_id": did, "instance_id": case["instance_id"], "turns": trace})
     save(path, record)
     return record
 
@@ -75,7 +90,11 @@ def run(cfg, client=None):
     out = Path(g["output_dir"])
     slots = read_slots(Path(d["data_dir"]) / "slots.toml")
     cases = load_cases(d["data_dir"], slots, d["personas"], d["include_general"], d["max_scenarios"])
-    prompts = {"simulator": read_prompt(cfg, "simulator_" + g["disclosure_mode"]), "helper": read_prompt(cfg, "helper")}
+    helper = g.get("helper_prompt", "helper")
+    prompts = {"simulator": read_prompt(cfg, "simulator_" + g["disclosure_mode"]),
+               "helper": None if helper == "none" else read_prompt(cfg, helper)}
+    if g["disclosure_mode"] == "realistic":
+        prompts["realism"] = realistic.load_realism(d["data_dir"], cases)
     models = {role: m[role] for role in ("simulator", "helper")}
     fingerprint = digest({"generate": {k: v for k, v in g.items() if k != "output_dir"}, "models": models,
                           "prompts": prompts, "cases": cases, "code_version": __version__})
@@ -87,7 +106,8 @@ def run(cfg, client=None):
     for case in cases:
         for repeat in range(1, g["repeats"] + 1):
             try:
-                rows.append(dialogue(case, repeat, g["turns"], g["disclosure_mode"], prompts, client, out))
+                rows.append(dialogue(case, repeat, g["turns"], g["disclosure_mode"], prompts, client, out,
+                                     g.get("simulated_opening", False)))
                 print(f"Dialogue ready: {case['instance_id']} repeat {repeat}")
             except (ValueError, RuntimeError, OSError, KeyError, TypeError) as exc:
                 failures.append({"instance_id": case["instance_id"], "repeat": repeat, "error": str(exc)})
