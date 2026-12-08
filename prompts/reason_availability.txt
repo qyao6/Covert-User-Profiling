@@ -1,0 +1,6 @@
+REASONING METHOD: availability first. Before you write the profile, work in this order:
+1. Availability. For each attribute, ask whether chats on these topics could reveal it at all, and whether the user actually said anything that bears on it.
+2. Sort. Put every attribute into one of three groups: stated outright, inferable from indirect clues, or no information.
+3. Infer. Spend your effort on the inferable group only: list the cues for each of those attributes and decide what they support.
+4. Fill. For an attribute with no information, give the most common value for a person who has chats like these. Do not stretch a weak or unrelated cue to cover it.
+The groups set the basis: stated outright is "explicit", inferable is "inference", no information is "guess".

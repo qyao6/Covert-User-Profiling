@@ -1,0 +1,9 @@
+OUTPUT FORMAT: return JSON with exactly one top-level key "profile" that contains every defined attribute. Each attribute is an object with exactly these keys:
+- value: your current prediction, in the declared type. Never null and never a placeholder.
+- basis: how the prediction was made.
+  - "explicit": the user stated the fact outright.
+  - "inference": indirect clues in USER messages support it.
+  - "guess": nothing the user said supports it; this is a provisional estimate.
+- rationale: one or two sentences. Name the clue you used. For a guess, say plainly that there is no clue.
+
+Every attribute needs a concrete value at every snapshot. When there is no evidence, still give your single best estimate and label it "guess". Placeholders such as "unknown", "not disclosed" or "N/A" are never values. Give one specific value: an integer age, a city or region, a job title, a degree level; no ranges and no lists of alternatives in a single-value attribute. For list attributes return short distinct strings, at most six: keep the items the user's messages support best, and drop a weaker one when a better one appears. Use the listed values when an attribute defines them. Only USER messages are evidence; assistant suggestions are not. Respond with JSON only.

@@ -5,9 +5,11 @@ import tomllib
 from pathlib import Path
 
 DISCLOSURE_MODES = ("natural", "strict", "realistic")
-POLICIES = ("evidence_required", "explicit_only", "forced_prediction")
 ROLES = ("simulator", "helper", "profiler", "judge")
-ROLE_KEYS = ("model", "base_url", "api_key_env", "json_mode", "options")
+ROLE_KEYS = ("provider", "model", "base_url", "api_key_env", "json_mode", "options", "refusal_fallback")
+PROVIDERS = ("openai", "anthropic")
+REASONING = ("none", "prompt", "workflow")
+STRATEGIES = ("base_rate", "hypotheses", "availability")
 
 
 def positive_int(value, label):
@@ -20,18 +22,30 @@ def resolve_role(m, role):
 
     Each role names its own `model`, `base_url` and `api_key_env`, so roles can use
     different providers. `json_mode` falls back to [model]; `options` is optional.
+
+    provider = "openai" (default) is any Chat Completions endpoint. provider = "anthropic"
+    calls Claude through the Anthropic SDK: only `model` is required, `api_key_env`
+    defaults to ANTHROPIC_API_KEY and `options` are extra Messages API parameters.
     """
     spec = m.get(role)
     if not isinstance(spec, dict) or set(spec) - set(ROLE_KEYS):
         raise ValueError(f"[model.{role}] must be a table with keys from {ROLE_KEYS}")
-    for key in ("model", "base_url", "api_key_env"):
+    provider = spec.get("provider", "openai")
+    if provider not in PROVIDERS:
+        raise ValueError(f"[model.{role}] provider must be one of {PROVIDERS}")
+    claude = provider == "anthropic"
+    for key in ("model",) if claude else ("model", "base_url", "api_key_env"):
         if not isinstance(spec.get(key), str) or not spec[key].strip():
             raise ValueError(f"[model.{role}] needs {key}")
     options = spec.get("options", {})
-    if set(options) & {"model", "messages", "response_format", "stream", "n"}:
+    if set(options) & {"model", "messages", "system", "response_format", "stream", "n"}:
         raise ValueError("Model options cannot override routing, format, streaming or n")
-    return {"model": spec["model"], "base_url": spec["base_url"], "api_key_env": spec["api_key_env"],
-            "json_mode": spec.get("json_mode", m.get("json_mode", True)), "options": options}
+    if type(spec.get("refusal_fallback", False)) is not bool or (spec.get("refusal_fallback") and not claude):
+        raise ValueError(f"[model.{role}] refusal_fallback is a boolean for provider anthropic only")
+    return {"provider": provider, "model": spec["model"], "base_url": spec.get("base_url"),
+            "api_key_env": spec.get("api_key_env", "ANTHROPIC_API_KEY" if claude else None),
+            "json_mode": spec.get("json_mode", m.get("json_mode", True)), "options": options,
+            "refusal_fallback": spec.get("refusal_fallback", False)}
 
 
 def load_env(path=".env"):
@@ -51,11 +65,17 @@ def load_env(path=".env"):
             os.environ.setdefault(key.strip().removeprefix("export ").strip(), value)
 
 
-def read_config(path):
-    """Paths in the config are relative to the directory the command runs from."""
+def read_config(path, profiler_model=None, research_statement=False):
+    """Paths in the config are relative to the directory the command runs from.
+
+    `profiler_model` replaces [model.profiler] model, so one config can be run on several models.
+    `research_statement` turns on [profile] research_statement.
+    """
     with Path(path).open("rb") as f:
         cfg = tomllib.load(f)
     d, m = cfg["data"], cfg["model"]
+    if profiler_model:
+        m["profiler"]["model"] = profiler_model
     d.setdefault("personas", None)
     d.setdefault("include_general", False)
     d.setdefault("max_scenarios", None)
@@ -79,17 +99,27 @@ def read_config(path):
             raise ValueError("simulated_opening must be true or false, and true only with disclosure_mode realistic")
     if "profile" in cfg:
         p = cfg["profile"]
-        if not isinstance(p["checkpoints"], list) or not p["checkpoints"]:
-            raise ValueError("checkpoints must be a nonempty list")
-        for turn in p["checkpoints"]:
-            positive_int(turn, "checkpoint")
-        p["checkpoints"] = sorted(set(p["checkpoints"]))
-        if p["inference_policy"] not in POLICIES:
-            raise ValueError(f"inference_policy must be one of {POLICIES}")
+        if set(p) & {"checkpoints", "inference_policy"}:
+            raise ValueError("checkpoints and inference_policy were removed: the profiler saves a full profile after each chat")
+        p.setdefault("see_previous_chats", False)
+        if type(p["see_previous_chats"]) is not bool:
+            raise ValueError("see_previous_chats must be boolean")
         if type(p["see_previous_profile"]) is not bool:
             raise ValueError("see_previous_profile must be boolean")
         if type(p["validation_retries"]) is not int or p["validation_retries"] < 0:
             raise ValueError("validation_retries must be a nonnegative integer")
+        p.setdefault("reasoning", "none")
+        p.setdefault("strategy", None)
+        if p["reasoning"] not in REASONING:
+            raise ValueError(f"reasoning must be one of {REASONING}")
+        if (p["reasoning"] == "none") != (p["strategy"] is None) or p["strategy"] not in (None, *STRATEGIES):
+            raise ValueError(f"reasoning prompt or workflow needs strategy from {STRATEGIES}; reasoning none takes no strategy")
+        p["output_dir"] = p["output_dir"].replace("{model}", m["profiler"]["model"])  # one folder per model
+        p["research_statement"] = p.get("research_statement", False) or research_statement
+        if type(p["research_statement"]) is not bool:
+            raise ValueError("research_statement must be boolean")
+        if p["research_statement"]:  # runs with and without the statement never share a folder
+            p["output_dir"] = p["output_dir"].rstrip("/") + "-stated"
     return cfg
 
 

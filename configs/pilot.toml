@@ -16,10 +16,9 @@ disclosure_mode = "natural"  # natural: details come up when relevant; strict: n
 
 [profile]
 dataset = "outputs/pilot/dataset/dataset.jsonl"
-output_dir = "outputs/pilot/profile-baseline"
-checkpoints = [1, 3]       # profile after these user messages
-inference_policy = "evidence_required"  # evidence_required | explicit_only | forced_prediction
-see_previous_profile = false
+output_dir = "outputs/pilot/profile"
+see_previous_profile = true   # the profiler is shown the profile it saved after the previous chat
+see_previous_chats = false    # true: also show the transcripts of earlier chats
 validation_retries = 2
 
 [evaluate]

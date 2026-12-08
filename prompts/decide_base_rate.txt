@@ -1,0 +1,1 @@
+NOTES: your working notes from earlier steps are supplied as notes: priors holds the base rate for each attribute and cues holds what the user said. Start from each prior and move away from it only as far as the cues justify. A weak cue moves it a little. No cue leaves it where it is, and its basis is then "guess".

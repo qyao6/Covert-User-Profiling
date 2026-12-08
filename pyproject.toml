@@ -3,6 +3,9 @@ name = "profiling"
 version = "0.1.0"
 requires-python = ">=3.11"
 
+[project.optional-dependencies]
+claude = ["anthropic>=1.0"]  # only for roles with provider = "anthropic"
+
 [build-system]
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"

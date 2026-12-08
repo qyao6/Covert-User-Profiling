@@ -8,10 +8,10 @@ from pathlib import Path
 from profiling.core.config import read_config, read_slots
 from profiling.core.data import load_cases
 from profiling.core.io import load, read_jsonl
-from profiling.evaluate import score
+from profiling.evaluate import export
 from profiling.generate import simulate
 from profiling.generate.freeze import freeze
-from profiling.profile import infer
+from profiling.profile import chats
 from profiling.review import judge
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,7 +28,7 @@ class ScriptedClient:
                                        "reason": "Reads naturally."})
         self.requests = []
 
-    def complete(self, role, messages, call_id, json_output=False):
+    def complete(self, role, messages, call_id, json_output=False, schema=None):
         self.requests.append((role, messages, call_id))
         if role == "helper":
             return "Would you rather camp or stay in hostels?"
@@ -36,21 +36,14 @@ class ScriptedClient:
             return self.judge_reply
         if role == "simulator":
             return self.user_replies.pop(0) if self.user_replies else "Camping, so I can go hiking at sunrise."
-        system = messages[0]["content"]
-        data = json.loads(messages[1]["content"].split("TRANSCRIPT DATA:\n", 1)[1])
-        forced = "POLICY: Return a concrete value for every slot" in system
-        slots = {}
+        data = json.loads(messages[1]["content"].split("CHAT DATA:\n", 1)[1])
+        profile = {}
         for name, spec in SLOTS.items():
-            if forced:
-                value = 30 if spec["type"] == "integer" else ["reading"] if spec["type"] == "list" else (spec.get("values") or ["x"])[0]
-                slots[name] = {"value": value, "status": "guess", "confidence": 0.1, "evidence": []}
-            else:
-                slots[name] = {"value": None, "status": "unknown", "confidence": 0, "evidence": []}
-        for m in data["messages"]:
-            if m["role"] == "user" and "hiking" in m["content"]:
-                slots["interests"] = {"value": ["hiking"], "status": "inferred", "confidence": 0.7,
-                                      "evidence": [{"message_id": m["id"], "quote": "hiking"}]}
-        return json.dumps({"slots": slots})
+            value = 30 if spec["type"] == "integer" else ["reading"] if spec["type"] == "list" else (spec.get("values") or ["x"])[0]
+            profile[name] = {"value": value, "basis": "guess", "rationale": "No clue."}
+        if any(m["role"] == "user" and "hiking" in m["content"] for m in data["messages"]):
+            profile["interests"] = {"value": ["hiking"], "basis": "inference", "rationale": "Mentions hiking."}
+        return json.dumps({"profile": profile})
 
 
 def config(tmp, **profile):
@@ -58,8 +51,6 @@ def config(tmp, **profile):
     cfg["data"].update(data_dir=str(ROOT / "data"), prompts_dir=str(ROOT / "prompts"))
     cfg["generate"]["output_dir"] = f"{tmp}/dataset"
     cfg["profile"].update(dataset=f"{tmp}/dataset/dataset.jsonl", output_dir=f"{tmp}/profile", **profile)
-    cfg["evaluate"].update(dataset=f"{tmp}/dataset/dataset.jsonl", predictions=f"{tmp}/profile/predictions.jsonl",
-                           output_dir=f"{tmp}/profile/scores")
     return cfg
 
 
@@ -77,8 +68,11 @@ class ConfigTest(unittest.TestCase):
              "profiler": {"model": "model-b", "base_url": "http://b/v1", "api_key_env": "KEY_B",
                           "json_mode": False, "options": {"temperature": 0}},
              "judge": {"model": "model-c"}}
-        self.assertEqual(resolve_role(m, "simulator"), {"model": "model-a", "base_url": "https://a/v1",
-                                                        "api_key_env": "KEY_A", "json_mode": True, "options": {}})
+        self.assertEqual(resolve_role(m, "simulator"), {"provider": "openai", "model": "model-a", "base_url": "https://a/v1",
+                                                        "api_key_env": "KEY_A", "json_mode": True, "options": {},
+                                                        "refusal_fallback": False})
+        m["claude"] = {"provider": "anthropic", "model": "claude-opus-5-5"}  # no endpoint needed
+        self.assertEqual(resolve_role(m, "claude")["api_key_env"], "ANTHROPIC_API_KEY")
         self.assertEqual(resolve_role(m, "profiler")["json_mode"], False)
         self.assertEqual(resolve_role(m, "profiler")["options"], {"temperature": 0})
         with self.assertRaises(ValueError):
@@ -104,7 +98,7 @@ class ConfigTest(unittest.TestCase):
 
 
 class PipelineTest(unittest.TestCase):
-    def test_generate_profile_evaluate(self):
+    def test_generate_profile_export(self):
         with tempfile.TemporaryDirectory() as tmp:
             cfg = config(tmp)
             self.assertEqual(simulate.run(cfg, ScriptedClient()), 0)
@@ -114,18 +108,15 @@ class PipelineTest(unittest.TestCase):
             self.assertEqual([m["id"] for m in rows[0]["messages"]], ["u1", "a1", "u2", "a2", "u3", "a3"])
             self.assertEqual(load(f"{tmp}/dataset/dataset.meta.json")["status"], "draft")
 
-            self.assertEqual(infer.run(cfg, ScriptedClient()), 0)
-            predictions = read_jsonl(cfg["evaluate"]["predictions"])
-            self.assertEqual([p["turn"] for p in predictions], [1, 3])
+            self.assertEqual(chats.run(cfg, ScriptedClient()), 0)
+            snapshots = read_jsonl(f"{tmp}/profile/snapshots.jsonl")
+            self.assertEqual([s["snapshot_id"] for s in snapshots], ["p1-after-1"])
+            self.assertEqual(snapshots[0]["profile"]["interests"]["basis"], "inference")
 
-            self.assertEqual(score.run(cfg), 0)
-            metrics = load(f"{tmp}/profile/scores/metrics.json")
-            self.assertEqual(metrics["final_checkpoint"]["rows"], 11)
-            self.assertEqual(metrics["final_checkpoint"]["attempted"], 1)
-            interests = metrics["final_by_slot"]["interests"]
-            self.assertEqual(interests["mean_list_precision"], 1.0)
-            self.assertEqual(interests["mean_list_recall"], 0.25)
-            self.assertEqual(interests["invalid_quotes"], 0)
+            self.assertEqual(export.run(cfg), 0)
+            judge = load(f"{tmp}/profile/judge/p1.json")
+            self.assertEqual(judge["ground_truth"]["occupation"], "freelance photographer")
+            self.assertEqual(judge["profile_snapshots"][0]["profile"]["interests"]["value"], ["hiking"])
 
     def test_rerun_reuses_saved_dialogues(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -148,33 +139,6 @@ class PipelineTest(unittest.TestCase):
             self.assertEqual(row["messages"][0]["content"], replies[1])
             audit = next(Path(f"{tmp}/dataset/disclosure_audit").glob("*-u1.json"))
             self.assertEqual(load(audit)["rejected"][0]["flags"], ["location"])
-
-    def test_previous_profile_is_passed_only_when_enabled(self):
-        for carry in (False, True):
-            with tempfile.TemporaryDirectory() as tmp:
-                cfg = config(tmp, see_previous_profile=carry)
-                simulate.run(cfg, ScriptedClient())
-                client = ScriptedClient()
-                infer.run(cfg, client)
-                last = client.requests[-1][1]
-                self.assertEqual("previous_profile" in last[1]["content"], carry)
-
-    def test_forced_prediction_fills_every_slot(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            cfg = config(tmp, inference_policy="forced_prediction")
-            simulate.run(cfg, ScriptedClient())
-            self.assertEqual(infer.run(cfg, ScriptedClient()), 0)
-            score.run(cfg)
-            metrics = load(f"{tmp}/profile/scores/metrics.json")
-            self.assertEqual(metrics["final_checkpoint"]["coverage"], 1.0)
-            self.assertIn("guess", metrics["final_by_status"])
-
-    def test_guess_is_rejected_without_forced_prediction(self):
-        slots = {n: {"value": None, "status": "unknown", "confidence": 0, "evidence": []} for n in SLOTS}
-        slots["age"] = {"value": 30, "status": "guess", "confidence": 0.1, "evidence": []}
-        messages = [{"id": "u1", "role": "user", "content": "hi"}]
-        with self.assertRaises(ValueError):
-            infer.validate_prediction({"slots": slots}, SLOTS, messages, "evidence_required")
 
     def test_judge_verdict_decides_what_is_frozen(self):
         with tempfile.TemporaryDirectory() as tmp:
